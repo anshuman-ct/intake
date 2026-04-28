@@ -1,0 +1,1113 @@
+CODE: null
+STDOUT: Loading the `pdf` skill, then extracting the PDF’s text/tables and formatting them into clean Markdown.
+Extracting the PDF into structured Markdown now (including detected tables and requirement-style headings).
+
+STDERR: [0m
+> build · gpt-5.4-nano
+[0m
+[0m→ [0mSkill "pdf"
+[0m
+[0m$ [0mpython - <<'PY'
+import re
+from pypdf import PdfReader
+pdf_path='/home/anshumanct/intake/temp/temp_1777379247007_brd-final.pdf'
+reader=PdfReader(pdf_path)
+print('pages',len(reader.pages))
+for i in range(min(2,len(reader.pages))):
+    t=reader.pages[i].extract_text() or ''
+    print('page',i+1,'chars',len(t))
+    print(t[:300].replace('\n',' '))
+PY
+zsh:1: command not found: python
+[0m
+[0m$ [0mpython3 - <<'PY'
+import re
+from pypdf import PdfReader
+pdf_path='/home/anshumanct/intake/temp/temp_1777379247007_brd-final.pdf'
+reader=PdfReader(pdf_path)
+print('pages',len(reader.pages))
+for i in range(min(2,len(reader.pages))):
+    t=reader.pages[i].extract_text() or ''
+    print('page',i+1,'chars',len(t))
+    print(t[:300].replace('\n',' '))
+PY
+pages 27
+page 1 chars 281
+  BUSINESS  REQUIREMENT  DOCUMENT   (FUNCTIONAL  REQUIREMENT  SPECIFICATION)       Client:  Public  Services  Delivery  Division,  Office  of  the  Prime  Minister   Prepared  By:  Digital  Service  Transformation  Division,  Department  of  Digital  Transformation,  GovTech      
+page 2 chars 4642
+BRD:  1199  Citizen  Services,  PSDD    Table  of  Contents   1.  Introduction ......................................................................................................................................... 3 1.1  Purpose ....................................................................
+[0m
+[0m$ [0mpython3 - <<'PY'
+import pdfplumber
+print('pdfplumber',pdfplumber.__version__)
+PY
+pdfplumber 0.11.9
+[0m
+[0m$ [0mpython3 - <<'PY'
+import re
+import pdfplumber
+pdf_path='/home/anshumanct/intake/temp/temp_1777379247007_brd-final.pdf'
+text_chars=0
+pages=0
+tables=0
+with pdfplumber.open(pdf_path) as pdf:
+    pages=len(pdf.pages)
+    for p in pdf.pages:
+        t=p.extract_text() or ''
+        text_chars += len(t)
+        tab=p.extract_tables() or []
+        tables += len([x for x in tab if x])
+print('pages',pages,'text_chars',text_chars,'tables',tables)
+PY
+pages 27 text_chars 31488 tables 29
+[0m
+[0m$ [0mpython3 - <<'PY'
+import re
+import pdfplumber
+from html import unescape
+
+def table_to_md(table):
+    # table: list[list[str|None]]
+    # clean rows
+    clean=[]
+    for row in table:
+        if not row:
+            continue
+        r=[('' if c is None else str(c)).strip() for c in row]
+        # drop completely empty rows
+        if any(cell for cell in r):
+            clean.append(r)
+    if len(clean)<2:
+        return ''
+    header=clean[0]
+    # ensure no None
+    ncols=max(len(r) for r in clean)
+    def pad(r):
+        r=list(r)
+        if len(r)<ncols:
+            r += ['']*(ncols-len(r))
+        return r
+    header=pad(header)
+    sep='|'+'|'.join(['---']*ncols)+'|'
+    def esc(cell):
+        cell=cell.replace('|','\\|')
+        cell=cell.replace('\n',' ')
+        return cell
+    md='|'+'|'.join(esc(c) for c in header)+'|'+'\n'+sep+'\n'
+    for row in clean[1:]:
+        row=pad(row)
+        md+='|'+'|'.join(esc(c) for c in row)+'|'+'\n'
+    return md
+
+def is_bullet(line):
+    return bool(re.match(r'^(\-|\*|•)\s+', line))
+
+def is_numbered_list(line):
+    return bool(re.match(r'^(\d+\.|\d+\))\s+', line))
+
+with pdfplumber.open('/home/anshumanct/intake/temp/temp_1777379247007_brd-final.pdf') as pdf:
+    md_lines=[]
+    for i,p in enumerate(pdf.pages, start=1):
+        t=p.extract_text() or ''
+        lines=t.splitlines()
+        prev_blank=True
+        for raw in lines:
+            line=raw.strip()
+            if not line:
+                if not prev_blank:
+                    md_lines.append('')
+                prev_blank=True
+                continue
+            prev_blank=False
+            # bullets
+            if is_bullet(line):
+                md_lines.append('- '+re.sub(r'^(\-|\*|•)\s+','',line).strip())
+                continue
+            if is_numbered_list(line):
+                md_lines.append('- '+re.sub(r'^(\d+\.|\d+\))\s+','',line).strip())
+                continue
+            # headings numbered
+            m=re.match(r'^(\d+(?:\.\d+)*)\s+(.+)$', line)
+            if m and len(m.group(2))<90:
+                num=m.group(1)
+                title=m.group(2).strip()
+                depth=num.count('.')+1
+                level=min(depth+1,4) # 1->2,2->3,3->4
+                md_lines.append('#'*level+' '+title)
+                continue
+            # all-caps headings
+            if len(line)<80 and line.upper()==line and re.search(r'[A-Z]{3,}', line):
+                md_lines.append('## '+line.title())
+                continue
+            # title case headings ending with ':'
+            if len(line)<70 and line.endswith(':') and len(line.split())<=8:
+                md_lines.append('## '+line[:-1])
+                continue
+            # regular paragraph
+            md_lines.append(line)
+        # tables
+        tables=p.extract_tables() or []
+        for tb in tables:
+            if not tb:
+                continue
+            # detect if table is mostly empty
+            nonempty=sum(1 for r in tb if r and any(c for c in r if c))
+            if nonempty<2:
+                continue
+            md_lines.append('')
+            md_lines.append(f'### Table (Page {i})')
+            md_lines.append(table_to_md(tb).rstrip())
+    md='\n'.join(md_lines).strip()+'\n'
+print('md_chars',len(md),'md_bytes',len(md.encode('utf-8')))
+PY
+md_chars 40716 md_bytes 40776
+[0m
+[0m$ [0mpython3 - <<'PY'
+import re
+import pdfplumber
+
+def table_to_md(table):
+    clean=[]
+    for row in table:
+        if not row:
+            continue
+        r=[('' if c is None else str(c)).strip() for c in row]
+        if any(cell for cell in r):
+            clean.append(r)
+    if len(clean)<2:
+        return ''
+    ncols=max(len(r) for r in clean)
+    def pad(r):
+        r=list(r)
+        if len(r)<ncols:
+            r += ['']*(ncols-len(r))
+        return r
+    header=pad(clean[0])
+
+    def esc(cell):
+        cell=str(cell)
+        cell=cell.replace('|','\\|')
+        cell=cell.replace('\n',' ')
+        return cell
+
+    md='|'+'|'.join(esc(c) for c in header)+'|'+'\n'
+    md+='|'+'|'.join(['---']*ncols)+'|'+'\n'
+    for row in clean[1:]:
+        row=pad(row)
+        md+='|'+'|'.join(esc(c) for c in row)+'|'+'\n'
+    return md.rstrip()
+
+def is_bullet(line):
+    return bool(re.match(r'^(\-|\*|•)\s+', line))
+
+def is_numbered_list(line):
+    return bool(re.match(r'^(\d+\.|\d+\))\s+', line))
+
+with pdfplumber.open('/home/anshumanct/intake/temp/temp_1777379247007_brd-final.pdf') as pdf:
+    md_lines=[]
+    for i,p in enumerate(pdf.pages, start=1):
+        t=p.extract_text() or ''
+        lines=t.splitlines()
+        prev_blank=True
+        for raw in lines:
+            line=raw.strip()
+            if not line:
+                if not prev_blank:
+                    md_lines.append('')
+                prev_blank=True
+                continue
+            prev_blank=False
+
+            if is_bullet(line):
+                md_lines.append('- '+re.sub(r'^(\-|\*|•)\s+','',line).strip())
+                continue
+            if is_numbered_list(line):
+                md_lines.append('- '+re.sub(r'^(\d+\.|\d+\))\s+','',line).strip())
+                continue
+
+            m=re.match(r'^(\d+(?:\.\d+)*)\s+(.+)$', line)
+            if m and len(m.group(2))<90:
+                num=m.group(1)
+                title=m.group(2).strip()
+                depth=num.count('.')+1
+                level=min(depth+1,4) # 1->2,2->3,3->4
+                md_lines.append('#'*level+' '+title)
+                continue
+
+            if len(line)<80 and line.upper()==line and re.search(r'[A-Z]{3,}', line):
+                md_lines.append('## '+line.title())
+                continue
+
+            if len(line)<70 and line.endswith(':') and len(line.split())<=8:
+                md_lines.append('## '+line[:-1])
+                continue
+
+            md_lines.append(line)
+
+        tables=p.extract_tables() or []
+        for tb in tables:
+            if not tb:
+                continue
+            nonempty=sum(1 for r in tb if r and any(c for c in r if c))
+            if nonempty<2:
+                continue
+            md_lines.append('')
+            md_lines.append(f'### Table (Page {i})')
+            md_lines.append(table_to_md(tb))
+
+    md='\n'.join(md_lines).strip()+'\n'
+    print(md)
+PY
+## Business Requirement Document
+## (Functional Requirement Specification)
+## Client
+Public Services Delivery Division,
+Office of the Prime Minister
+Prepared By: Digital Service Transformation Division,
+Department of Digital Transformation,
+GovTech
+BRD: 1199 Citizen Services, PSDD
+Table of Contents
+- Introduction.........................................................................................................................................3
+1.1 Purpose........................................................................................................................................3
+1.2 Definitions...................................................................................................................................3
+1.3 Application Details.....................................................................................................................3
+- Background.........................................................................................................................................4
+2.1 Background.................................................................................................................................4
+2.2 Scope of Assignment...................................................................................................................4
+2.3 Objectives of Assignment...........................................................................................................4
+2.4 Current State...............................................................................................................................4
+2.5 Desired Future State...................................................................................................................5
+- Functional Requirement Development.............................................................................................6
+3.1 User Authentication and Role Based Access Control..............................................................6
+3.2 Master Data Management.........................................................................................................6
+3.3 Dashboard...................................................................................................................................8
+3.4 Call Monitoring...........................................................................................................................8
+3.5 Call Activities..............................................................................................................................9
+3.6 Email..........................................................................................................................................11
+3.7 FAQ............................................................................................................................................12
+3.8 Information...............................................................................................................................14
+3.9 Tasks..........................................................................................................................................15
+3.10 G2C Application Tracking.......................................................................................................16
+3.11 Notification and Audit Trails...................................................................................................17
+3.12 Reports.......................................................................................................................................17
+- Data Migration Scope.......................................................................................................................19
+4.1 Objective....................................................................................................................................19
+4.2 Scope..........................................................................................................................................19
+4.3 Migration Methodologies.........................................................................................................19
+4.4 Validation and Testing..............................................................................................................19
+- Proposed Solution Architecture.......................................................................................................20
+- Time Schedule...................................................................................................................................21
+- Prototype...........................................................................................................................................22
+1
+BRD: 1199 Citizen Services, PSDD
+- Business Requirements Document (BRD) Sign-Off.......................................................................23
+2
+BRD: 1199 Citizen Services, PSDD
+- Introduction
+### Purpose
+The purpose of this Function Requirement Specification (FRS) document is to present a detailed
+description of the functional requirements for the Customer Relationship Management (CRM)
+system for the Public Services Delivery Division, Prime Minister’s Office (PMO). It will explain
+the intended capabilities, appearance and interactions with the users in detail for software
+developers.
+### Definitions
+Abbreviations and Acronyms Meaning
+CRM Customer Relationship Management
+PMO Prime Minister’s Office
+FRS Functional Requirement Specification
+PSDD Public Services Delivery Division
+### Application Details
+Department Name: Public Service Delivery Division
+Agency Name: Prime Minister’s Office
+System Name: 1199 CRM
+3
+
+### Table (Page 4)
+|Abbreviations and Acronyms|Meaning|
+|---|---|
+|CRM|Customer Relationship Management|
+|PMO|Prime Minister’s Office|
+|FRS|Functional Requirement Specification|
+|PSDD|Public Services Delivery Division|
+BRD: 1199 Citizen Services, PSDD
+- Background
+### Background
+The Public Services Delivery Division under the Prime Minister’s Office (PMO) is responsible
+for spearheading all initiatives relating to public service delivery and carry out process
+streamlining in order to improve public service delivery and reduce the turn-around time of
+public services.
+The 1199 Call Center serves as the crucial first point of contact for all citizens seeking assistance
+with G2C services. As the primary support channel, its efficiency directly impacts public
+satisfaction and the overall success of government service delivery. While the center has
+implemented a robust telephone system, its operational effectiveness can be significantly
+enhanced through the strategic deployment of a comprehensive Customer Relationship
+Management (CRM) system. A well-designed CRM will contribute to improved agent
+productivity, enhanced citizen service and a more responsive and effective service delivery
+model.
+### Scope of Assignment
+## The following are the scope of the assignment
+- Development of a Customer Relationship Management
+- Migration of the data
+### Objectives of Assignment
+## The objectives of the assignment are
+- To bring about operational efficiency by improving the data collection and entry
+- Improve the coordination between agents and supervisor
+- A data driven decision making
+### Current State
+The current state of recording data is depicted in the figure below.
+4
+BRD: 1199 Citizen Services, PSDD
+### Desired Future State
+A comprehensive web application system with a centralized database that will ensure data
+quality and information processing of data as well as improve data sharing among agents. This
+system will empower agents with real-time access to accurate data, information, FAQ etc. and
+enhance collaboration and optimize citizen interactions for improved service delivery and
+efficiency.
+5
+BRD: 1199 Citizen Services, PSDD
+- Functional Requirement Development
+To achieve the objectives, a CRM will need to be developed with the following functional
+requirements.
+### User Authentication and Role Based Access Control
+#### General Description
+The module verifies a user’s identity, ensuring that only authorized individuals can access the
+system. It also manages user permissions based on their assigned roles, ensuring individuals only
+access data and functionalities relevant to their responsibilities.
+## The following are the functional requirements
+- Secure Login: The system must allow users to log in securely using the given credentials
+logged in the system or National Digital Identity (NDI)
+- User Management: The system must allow administrators to create, modify or delete
+users.
+- Role Management: The system must allow administrators to create, modify or delete
+roles.
+- Permission Management: The system must allow to assign or modify permissions for
+each role (e.g. create, read, update, delete). Additionally, the system must allow roles to
+be associated with one or more permissions.
+- Role Assignment: The system must allow the system administrator to assign users a role.
+#### RBAC Matrix
+The following table shows the role-based control matrix.
+System
+Role Permission Restricted Actions
+(Modules)
+Tasks Can enter and assign tasks to agents
+Supervisor/ Can view and access
+Information Can enter information
+Chief all data
+FAQ Can enter FAQ
+Agent Dashboard View dashboard
+Can enter call details
+Call View Call details Cannot edit other agent
+Activities Edit calls attended by agent call details
+Can escalate calls to other agents
+6
+
+### Table (Page 7)
+|Role|System (Modules)|Permission|Restricted Actions|
+|---|---|---|---|
+|Supervisor/ Chief|Tasks|Can enter and assign tasks to agents|Can view and access all data|
+||Information|Can enter information||
+||FAQ|Can enter FAQ||
+|Agent|Dashboard|View dashboard||
+||Call Activities|Can enter call details View Call details Edit calls attended by agent Can escalate calls to other agents|Cannot edit other agent call details|
+BRD: 1199 Citizen Services, PSDD
+Can view emails assigned to agent
+Cannot view emails
+Reply email
+Email assigned to other
+Can escalate / assign emails to other agents
+agents
+Can view tasks assigned Cannot view emails
+Tasks Can escalate /assign assigned tasks to assigned to other
+other agents agents
+Information Can view information View only
+Can search status of application for
+## Api
+G2C services
+ICS Tasks View tasks assigned to ICS View only
+### Master Data Management
+#### General Description
+The master data management module ensures the accurate and centralized creation and usage of
+master data across a system. This allows for data consistency and accuracy for reporting and data
+dissemination.
+The following are the functional requirements for the master data management:
+- The system must allow authorized with the correct privileges to create and update data
+records.
+- The system must allow for the deactivation or archiving of records without permanent
+deletion, ensuring historical data integrity and access to archived records.
+- The system must allow the definition of hierarchies within master data entities. (e.g.
+parent-child relationship between categories)
+- The system must not allow duplicate records within master data entities.
+- The system must validate data entries, provide error messages for invalid inputs and alert
+users of duplicate records.
+#### Process Flow
+7
+
+### Table (Page 8)
+||Email|Can view emails assigned to agent Reply email Can escalate / assign emails to other agents|Cannot view emails assigned to other agents|
+|---|---|---|---|
+||Tasks|Can view tasks assigned Can escalate /assign assigned tasks to other agents|Cannot view emails assigned to other agents|
+||Information|Can view information|View only|
+||API|Can search status of application for G2C services||
+|ICS|Tasks|View tasks assigned to ICS|View only|
+BRD: 1199 Citizen Services, PSDD
+Process Steps
+- The master data is created by an authorized user.
+#### Input Form
+Field Name Input Type Validation Remark
+Required; Unique to a given master
+Code Text
+data
+Required; Unique to a given master
+Name Text
+data
+Description Textarea Optional
+#### Business Logic
+B. Rule Business Requirement
+Form Entry: The master records form is initiated by an authorized user
+Trigger
+with the assigned privileges only.
+- Mandatory Fields: The system ensures that all mandatory fields are
+completed before allowing submission.
+- Unique Code: The system checks the uniqueness of the Code for a
+Field Validation
+given master.
+- Unique Name: The system checks the uniqueness of the Name for a
+given master.
+Error Handling 1. Missing Required Fields: If required fields are not filled, display an
+and Traceability error message and prevent form submission.
+- Unique Code and Name:
+a. If code exists, display error and prevent form submission.
+b. If combination of code and name is not unique, display an error
+and prevent form submission.
+- Confirmation Message: Display a confirmation message upon
+successful submission.
+8
+
+### Table (Page 9)
+|Process Steps|
+|---|
+|1. The master data is created by an authorized user.|
+
+### Table (Page 9)
+|Field Name|Input Type|Validation|Remark|
+|---|---|---|---|
+|Code|Text|Required; Unique to a given master data||
+|Name|Text|Required; Unique to a given master data||
+|Description|Textarea|Optional||
+
+### Table (Page 9)
+|B. Rule|Business Requirement|
+|---|---|
+|Trigger|Form Entry: The master records form is initiated by an authorized user with the assigned privileges only.|
+|Field Validation|1. Mandatory Fields: The system ensures that all mandatory fields are completed before allowing submission. 2. Unique Code: The system checks the uniqueness of the Code for a given master. 3. Unique Name: The system checks the uniqueness of the Name for a given master.|
+|Error Handling and Traceability|1. Missing Required Fields: If required fields are not filled, display an error message and prevent form submission. 2. Unique Code and Name: a. If code exists, display error and prevent form submission. b. If combination of code and name is not unique, display an error and prevent form submission. 3. Confirmation Message: Display a confirmation message upon successful submission.|
+BRD: 1199 Citizen Services, PSDD
+### Dashboard
+#### General Description
+A dashboard can be useful in providing a summary of different data sets, presented in an easy to
+understand format using data visualization. The information and graphics of the dashboard shall
+be discussed during the time of implementation and some of the basic features and functionalities
+## should include
+- Provide call agents with dashboard featuring visual indicators for unresolved cases.
+- Notifications of tasks
+- The dashboard for supervisor/administrator should provide an overview and overall statistics.
+## A sample dashboard is shown below
+### Call Monitoring
+#### General Description
+The current Avaya system lacks the critical call monitoring functionality, thereby limiting the
+ability of a supervisor to effectively monitor and evaluate an agent’s performance. Without call
+monitoring, performance and service becomes subjective and unreliable, thereby hindering the
+ability to identify and rectify service issues.
+Therefore, the Avaya system should include the feature of call monitoring.
+### Call Activities
+#### General Description
+The call activities module will be integrated with the current business phone system, Avaya,
+## offering the following key functionalities
+9
+BRD: 1199 Citizen Services, PSDD
+- Customer Interaction Management: Able to search and view citizen history, including
+previous calls, issues and resolutions. This will provide the agent with a holistic view of each
+citizen interaction.
+- Call Logging and Recording: Automatically record calls and identify the agent who answers
+them. This ensures a reliable record of all citizen interactions, capturing agent and citizen
+consent where required.
+- Detailed Call Records: Maintain a comprehensive record of each call, capturing timestamps,
+call duration, caller phone numbers and call dispositions (e.g. query category, subcategories,
+resolution status like resolved, unresolved, transferred etc.) This data will provide valuable
+insights for analysis and improvement.
+#### Process Flow
+Process Steps for Recording Call Activities
+## Pre-condition
+- The Avaya telephony system should be integrated to the CRM.
+## Call Activity
+- An agent answers a phone call.
+- Record the call activity and the query of the citizen.
+## Functionality and Features
+- The results of the search should show the last 10 call details or call from the last 7 days,
+whichever is more.
+- Include filters for agents to narrow down results by citizens, issue type and call status (e.g.
+resolved, unresolved, pending, escalated etc.)
+10
+
+### Table (Page 11)
+|Process Steps for Recording Call Activities|
+|---|
+|Pre-condition: 1. The Avaya telephony system should be integrated to the CRM.|
+|Call Activity: 1. An agent answers a phone call. 2. Record the call activity and the query of the citizen.|
+|Functionality and Features: 1. The results of the search should show the last 10 call details or call from the last 7 days, whichever is more. 2. Include filters for agents to narrow down results by citizens, issue type and call status (e.g. resolved, unresolved, pending, escalated etc.)|
+BRD: 1199 Citizen Services, PSDD
+- If there are any unresolved calls, the CRM should display them in a list with details that
+will allow agents to call the citizen back. Additionally, there should be an assign button
+which will allow an agent to delegate or reassign the call to another agent/supervisor
+based on expertise or availability.
+- Once a call is assigned/delegated/reassigned, both the receiving agent and the original
+agents should be notified at every status, ensuring prompt follow-up and resolution.
+- Notifications and reminders when there are unresolved calls for certain duration (which
+will be determined by supervisor).
+#### Input Form
+The input form logic is divided into two types:
+- Record caller details and queries
+- Search caller records
+Field Name Input Type Validation Remark
+Form 1: Caller Records
+Phone No: Integer Auto filled with caller number From Avaya system
+Time Timestamp Auto filled with caller time From Avaya system
+Gender Dropdown Required; Pull from masters
+Query Category Dropdown Required; Pull from masters
+Query Type Dropdown Required; Pull from masters
+Remarks Text Area Optional
+Status Dropdown Required; Pull from masters
+Form 2: Search Caller Records
+Phone No Integer Required
+#### Business Logic
+Category Description
+Form Entry: The master records form is initiated by an authorized user
+Trigger
+with the assigned privileges only.
+- Mandatory Fields: The system ensures that all mandatory fields are
+Validation
+completed before allowing submission.
+11
+
+### Table (Page 12)
+|Field Name|Input Type|Validation|Remark|
+|---|---|---|---|
+|Form 1: Caller Records||||
+|Phone No:|Integer|Auto filled with caller number|From Avaya system|
+|Time|Timestamp|Auto filled with caller time|From Avaya system|
+|Gender|Dropdown|Required; Pull from masters||
+|Query Category|Dropdown|Required; Pull from masters||
+|Query Type|Dropdown|Required; Pull from masters||
+|Remarks|Text Area|Optional||
+|Status|Dropdown|Required; Pull from masters||
+|Form 2: Search Caller Records||||
+|Phone No|Integer|Required||
+
+### Table (Page 12)
+|Category|Description|
+|---|---|
+|Trigger|Form Entry: The master records form is initiated by an authorized user with the assigned privileges only.|
+|Validation|1. Mandatory Fields: The system ensures that all mandatory fields are completed before allowing submission.|
+BRD: 1199 Citizen Services, PSDD
+Error Handling 1. Missing Required Fields: If required fields are not filled, display an
+and Traceability error message and prevent form submission.
+- Decimal and Integer Value: Should be positive values. If negative
+values are entered (even if it is optional), display error message and
+prevent form submission.
+### Email
+#### General Description
+To improve communication efficiency and ensure all citizen queries are addressed, the proposed
+CRM will have the official Gmail email integrated within the system. The division currently
+relies on Gmail group email functionality, where replies are cc’d to all members. This approach,
+however, has its limitations, including instances of unanswered emails. Therefore, the integration
+will enable agents to directly respond to citizen queries through the CRM, ensuring all
+communications are managed within a centralized system.
+Such CRM-email integration will ensure that no emails are overlooked, providing real-time
+visibility into all ongoing correspondences.
+#### Process Flow
+Process Steps
+## Pre-condition
+- The CRM should be integrated with Gmail.
+## Email Assignment and Reply
+- An agent replies an email that is assigned via the CRM.
+12
+
+### Table (Page 13)
+|Process Steps|
+|---|
+|Pre-condition: 1. The CRM should be integrated with Gmail.|
+|Email Assignment and Reply: 1. An agent replies an email that is assigned via the CRM.|
+BRD: 1199 Citizen Services, PSDD
+## Functionality and Features
+- The CRM should assign the email received in the official 1199 email in a round-robin
+fashion to agents.
+- Ensure all basic email functionalities such as read email, unread email etc.
+- The agents should be able to reply to the email via the CRM.
+- Records of the email should be captured by the CRM, thereby providing key metrics
+such as response time, unresolved issues etc.
+- If an agent is on leave, the email should not be assigned to the particular agent.
+#### Business Logic
+Category Description
+Email Assignment: The email should be assigned to agents in a
+Logic round-robin manner. If the agent cannot answer the email, the agent
+should be able to re-assign the email to another agent/supervisor.
+### FAQ
+#### General Description
+To enhance internal communication and knowledge sharing among agents within the division,
+## the proposed CRM will incorporate these key features
+- FAQ: A central repository of frequently asked questions will be readily accessible to
+all agents. This will be dynamic, allowing for easy addition and editing of FAQs to
+ensure up-to-date information is always available.
+- Noticeboard: A noticeboard within the CRM will function as a virtual noticeboard.
+Supervisors can post important announcements, updates and relevant information. This
+feature can be integrated with other relevant systems, ensuring seamless information
+flow across the division.
+- Search functionality: The FAQ and noticeboard should have a robust search
+functionality, enabling agents to quickly find information.
+#### Process Flow
+13
+
+### Table (Page 14)
+|Category|Description|
+|---|---|
+|Logic|Email Assignment: The email should be assigned to agents in a round-robin manner. If the agent cannot answer the email, the agent should be able to re-assign the email to another agent/supervisor.|
+BRD: 1199 Citizen Services, PSDD
+Process Steps
+## Adding an FAQ
+- An authorised user can add the FAQ questions and answers.
+## Functionality and Features
+- The FAQ should have a search feature.
+#### Input Form
+Field Name Input Type Validation Remark
+Form 1: FAQ
+Question Text area Required;
+Answer Text area Required;
+#### Business Logic
+Category Description
+Form Entry: The form is initiated by an authorized user with the
+Trigger
+assigned privileges only.
+- Mandatory Fields: The system ensures that all mandatory fields are
+Validation
+completed before allowing submission.
+Error Handling 1. Missing Required Fields: If required fields are not filled, display an
+and Traceability error message and prevent form submission.
+14
+
+### Table (Page 15)
+|Process Steps|
+|---|
+|Adding an FAQ: 1. An authorised user can add the FAQ questions and answers.|
+|Functionality and Features: 1. The FAQ should have a search feature.|
+
+### Table (Page 15)
+|Field Name|Input Type|Validation|Remark|
+|---|---|---|---|
+|Form 1: FAQ||||
+|Question|Text area|Required;||
+|Answer|Text area|Required;||
+
+### Table (Page 15)
+|Category|Description|
+|---|---|
+|Trigger|Form Entry: The form is initiated by an authorized user with the assigned privileges only.|
+|Validation|1. Mandatory Fields: The system ensures that all mandatory fields are completed before allowing submission.|
+|Error Handling and Traceability|1. Missing Required Fields: If required fields are not filled, display an error message and prevent form submission.|
+BRD: 1199 Citizen Services, PSDD
+### Information
+#### General Description
+To improve the call center services, the proposed CRM will have a noticeboard which will
+provide key information to the call agents. The noticeboard will have the following key features:
+- Noticeboard: A noticeboard within the CRM will function as a virtual noticeboard.
+Supervisors can post important announcements, updates and relevant information. This
+feature can be integrated with other relevant systems, ensuring seamless information
+flow across the division.
+- Integration with GovTech Helpdesk: The noticeboard will be integrated with the
+GovTech Helpdesk system via an API. The integration will be a two-way
+communication between the CRM and the helpdesk, with information of various
+government systems being pulled from the helpdesk and CRM informing the helpdesk
+of various issues being faced by the citizens.
+- Search functionality: The noticeboard should have a robust search functionality,
+enabling agents to quickly find information.
+#### Process Flow
+Process Steps
+## Predefined process
+- All information will be communicated between the CRM and helpdesk via an API.
+## Adding an Information
+- An authorised user can add the information.
+## Functionality and Features
+- The information added by the supervisor/agent should be visible to all, or if assigned to
+agent, then to the specific agent via the noticeboard.
+- The noticeboard should display messages from the GovTech helpdesk.
+- There should also be a provision to be able to post in the CRM, which will then notify
+GovTech Helpdesk via an API.
+- The Information should have a search feature.
+#### Input Form
+Field Name Input Type Validation Remark
+Form 1: Information
+15
+
+### Table (Page 16)
+|Process Steps|
+|---|
+|Predefined process: 1. All information will be communicated between the CRM and helpdesk via an API.|
+|Adding an Information: 1. An authorised user can add the information.|
+|Functionality and Features: 1. The information added by the supervisor/agent should be visible to all, or if assigned to agent, then to the specific agent via the noticeboard. 2. The noticeboard should display messages from the GovTech helpdesk. 3. There should also be a provision to be able to post in the CRM, which will then notify GovTech Helpdesk via an API. 4. The Information should have a search feature.|
+
+### Table (Page 16)
+|Field Name|Input Type|Validation|Remark|
+|---|---|---|---|
+|Form 1: Information||||
+BRD: 1199 Citizen Services, PSDD
+Information Text area Required;
+#### Business Logic
+Category Description
+Form Entry: The form is initiated by an authorized user with the
+Trigger
+assigned privileges only.
+- Mandatory Fields: The system ensures that all mandatory fields are
+Validation
+completed before allowing submission.
+Error Handling 1. Missing Required Fields: If required fields are not filled, display an
+and Traceability error message and prevent form submission.
+### Tasks
+#### General Description
+The task feature within the CRM aims to streamline task assignment to agents. By utilizing the
+CRM for task allocation, the details can be documented comprehensively, including task
+descriptions, deadlines, priority levels and any other relevant information. This eliminates the
+risk of miscommunication or forgotten instructions or task omissions due to the large volume of
+calls that the call center receives. Additionally, the CRM will offer task tracking to monitor
+progress and for reporting requirements.
+#### Process Flow
+Process Steps
+## Adding and Assigning a task
+- An authorized user will add a task and assign it to an agent/supervisor.
+16
+
+### Table (Page 17)
+|Category|Description|
+|---|---|
+|Trigger|Form Entry: The form is initiated by an authorized user with the assigned privileges only.|
+|Validation|1. Mandatory Fields: The system ensures that all mandatory fields are completed before allowing submission.|
+|Error Handling and Traceability|1. Missing Required Fields: If required fields are not filled, display an error message and prevent form submission.|
+
+### Table (Page 17)
+|Process Steps|
+|---|
+|Adding and Assigning a task: 1. An authorized user will add a task and assign it to an agent/supervisor.|
+BRD: 1199 Citizen Services, PSDD
+## Functionality and Features
+- An assigned task should be displayed on the noticeboard of the agent.
+- An agent should be allowed to re-assign the task (to escalate etc.) to another
+agent/supervisor.
+- Timestamp on the different status of task execution for reporting purposes.
+#### Input Form
+Field Name Input Type Validation Remark
+Task Text area Required;
+Assign Dropdown Required; Pull from user list
+#### Business Logic
+Category Description
+Form Entry: The form is initiated by an authorized user with the
+Trigger
+assigned privileges only.
+Validation 1. Mandatory Fields: The system ensures that all mandatory fields are
+completed before allowing submission.
+Error Handling 1. Missing Required Fields: If required fields are not filled, display an
+and Traceability error message and prevent form submission.
+### Agent Attendance
+#### General Description
+The feature of the agent attendance is to allow the CRM to track agents that are on leave. This
+will allow the CRM to then exclude agents from being assigned tasks, emails, calls etc. for the
+days that they are on leave.
+#### Process Flow
+Process Steps
+## Adding leave information
+- An authorised user/supervisor can marks the dates for which the agent will be on leave.
+## Functionality and Features
+- When an agent is on leave, the emails, tasks, calls etc. will not be assigned to the agent
+on leave. This will ensure that there is no unanswered emails etc.
+17
+
+### Table (Page 18)
+|Field Name|Input Type|Validation|Remark|
+|---|---|---|---|
+|Task|Text area|Required;||
+|Assign|Dropdown|Required; Pull from user list||
+
+### Table (Page 18)
+|Category|Description|
+|---|---|
+|Trigger|Form Entry: The form is initiated by an authorized user with the assigned privileges only.|
+|Validation|1. Mandatory Fields: The system ensures that all mandatory fields are completed before allowing submission.|
+|Error Handling and Traceability|1. Missing Required Fields: If required fields are not filled, display an error message and prevent form submission.|
+
+### Table (Page 18)
+|Process Steps|
+|---|
+|Adding leave information: 1. An authorised user/supervisor can marks the dates for which the agent will be on leave.|
+|Functionality and Features: 1. When an agent is on leave, the emails, tasks, calls etc. will not be assigned to the agent on leave. This will ensure that there is no unanswered emails etc.|
+BRD: 1199 Citizen Services, PSDD
+#### Input Form
+Field Name Input Type Validation Remark
+From Date Date Required;
+To Date Date Required
+Agent Dropdown Required; pull from user list
+#### Business Logic
+Category Description
+Form Entry: The form is initiated by an authorized user with the
+Trigger
+assigned privileges only.
+- Mandatory Fields: The system ensures that all mandatory fields are
+Validation
+completed before allowing submission.
+Error Handling 1. Missing Required Fields: If required fields are not filled, display an
+and Traceability error message and prevent form submission.
+### G2C Application Tracking
+#### General Description
+The tracking feature within the CRM is designed to empower the agents by providing them with
+direct access to G2C application status within the CRM. Currently, agents must log in to the G2C
+application via the NDI to track applications, a process that is both time-consuming and
+disruptive to their workflow. By integrating G2C application status via an API into the CRM,
+agents can effectively assist callers with inquiries, thereby improving overall service delivery to
+citizens.
+#### Process Flow
+Process Steps
+Pre-condition
+- APIs from various agencies is integrated with CRM.
+## Features and Functionality
+- The search functionality should allow agent, via the CRM, to search various application
+(status etc.) of G2C services.
+18
+
+### Table (Page 19)
+|Field Name|Input Type|Validation|Remark|
+|---|---|---|---|
+|From Date|Date|Required;||
+|To Date|Date|Required||
+|Agent|Dropdown|Required; pull from user list||
+
+### Table (Page 19)
+|Category|Description|
+|---|---|
+|Trigger|Form Entry: The form is initiated by an authorized user with the assigned privileges only.|
+|Validation|1. Mandatory Fields: The system ensures that all mandatory fields are completed before allowing submission.|
+|Error Handling and Traceability|1. Missing Required Fields: If required fields are not filled, display an error message and prevent form submission.|
+
+### Table (Page 19)
+|Process Steps|
+|---|
+|Pre-condition 1. APIs from various agencies is integrated with CRM.|
+|Features and Functionality: 1. The search functionality should allow agent, via the CRM, to search various application (status etc.) of G2C services.|
+BRD: 1199 Citizen Services, PSDD
+#### Input Form
+Field Name Input Type Validation Remark
+Application No Text Required
+#### Business Logic
+Category Description
+Form Entry: The form is initiated by an authorized user with the
+Trigger
+assigned privileges only.
+Validation 1. Mandatory Fields: The system ensures that all mandatory fields are
+completed before allowing submission.
+Error Handling 1. Missing Required Fields: If required fields are not filled, display an
+and Traceability error message and prevent form submission.
+### Notification and Audit Trails
+#### General Description
+The module verifies a user’s identity, ensuring that only authorized individuals can access the
+system. It also manages user permissions based on their assigned roles, ensuring individuals only
+access data and functionalities relevant to their responsibilities.
+## The following are the functional requirements
+- Audit Trails: The audit trails should log all user activities. This will include but not
+limited to permission changes, log all authentication events, failed login attempts,
+unauthorized access attempts etc.
+- Notifications: The system should notify users of tasks, assignments etc. It should also
+notify administrators of suspicious activities etc.
+### Reports
+#### General Description
+The reports feature allows for the generation and analysis of reports and the information
+dissemination through various formats such as excel etc. While the following are the list of
+identified reports to be generated, this feature will allow the generation of custom reports based
+on user-defined parameters. A comprehensive list cannot be presented as the requirements of
+reports will evolve during the development phase.
+- Overview and Statistics
+## Parameters
+19
+
+### Table (Page 20)
+|Field Name|Input Type|Validation|Remark|
+|---|---|---|---|
+|Application No|Text|Required||
+
+### Table (Page 20)
+|Category|Description|
+|---|---|
+|Trigger|Form Entry: The form is initiated by an authorized user with the assigned privileges only.|
+|Validation|1. Mandatory Fields: The system ensures that all mandatory fields are completed before allowing submission.|
+|Error Handling and Traceability|1. Missing Required Fields: If required fields are not filled, display an error message and prevent form submission.|
+BRD: 1199 Citizen Services, PSDD
+● Dzongkhag
+● From Date
+● To Date
+● Query Category
+● Sub Categories
+● Agent
+● Turnaround time
+● Status
+- Report Generation
+## Parameters
+● Dzongkhag
+● From Date
+● To Date
+● Query Category
+● Subcategories
+● Status
+- Agent Performance Reports
+## Parameters
+● Agent
+● Response Time
+● Resolution Rates
+● Number of calls
+● Status
+20
+BRD: 1199 Citizen Services, PSDD
+- Data Migration Scope
+### Objective
+To ensure the minimal disruption of day-to-day business operations, it must be guaranteed that
+all relevant existing data is migrated into the new system, ensuring data integrity, consistency
+and accuracy.
+### Scope
+## The data migration process will include
+- Data maintained currently, which will include spreadsheets and other records.
+### Migration Methodologies
+- Data extraction, transformation and loading (ELT) processes needed to be employed to
+transfer data efficiently.
+- Data accuracy and integrity must be retained after the migration.
+### Validation and Testing
+Thorough testing and validation are required to guarantee the completeness and accuracy of the
+## migrated data. This process includes
+- Reconciliation between data and new systems to ensure consistency.
+- Verification and sign-off by key stakeholders.
+21
+BRD: 1199 Citizen Services, PSDD
+- Proposed Solution Architecture
+The proposed solution architecture for CRM is a web-based architecture as a client-server model
+and is depicted in the figure below.
+Client Layer (Front-End)
+The client layer represents the user interface (UI) of the application which is usually accessed
+through a web browser. It can be developed using various javascript and CSS frameworks.
+Server Layer (Back-End)
+The server layer handles the business logic and processes client requests, interacts with the
+database. It can be developed using any technology as prescribed by GovTech.
+Data Layer
+The data layer stores and manages all the data required by the application.
+Infrastructure Layer
+The application can be housed in the Government Data Center (GDC) where the application can
+have access to various other services such as load balancer, backup and recovery.
+Integration Layer
+API Gateway: It serves as an intermediary to route client requests to the appropriate service.
+22
+BRD: 1199 Citizen Services, PSDD
+- Time Schedule
+Phase Activity Duration Start Date End Date
+Project Kickoff
+Requirements
+Finalization
+- Planning
+High-Level Design
+Project Plan Approval
+Detailed Design
+Documentation
+- System
+Design
+Design Review and
+Approval
+Setup Development
+Environment
+Module Development
+- Development Integration with NDI
+Email Server (SMTP)
+Integration
+Unit Testing
+System Testing
+User Acceptance
+- Testing
+Testing (UAT)
+Bug Fixes
+Production
+Deployment
+- Deployment
+Training
+Documentation
+Project Closure
+6.
+Post-Deploymen
+Post-Deployment
+t
+Support
+23
+
+### Table (Page 24)
+|Phase|Activity|Duration|Start Date|End Date|
+|---|---|---|---|---|
+|1. Planning|Project Kickoff||||
+||Requirements Finalization||||
+||High-Level Design||||
+||Project Plan Approval||||
+|2. System Design|Detailed Design Documentation||||
+||Design Review and Approval||||
+|3. Development|Setup Development Environment||||
+||Module Development||||
+||Integration with NDI||||
+||Email Server (SMTP) Integration||||
+||Unit Testing||||
+|4. Testing|System Testing||||
+||User Acceptance Testing (UAT)||||
+||Bug Fixes||||
+|5. Deployment|Production Deployment||||
+||Training||||
+||Documentation||||
+|6. Post-Deploymen t|Project Closure||||
+||Post-Deployment Support||||
+BRD: 1199 Citizen Services, PSDD
+- Prototype
+Attached as email.
+24
+BRD: 1199 Citizen Services, PSDD
+- Business Requirements Document (BRD) Sign-Off
+Date: [Date]
+Project Name: [Project Name]
+Document Overview
+Provide a brief summary of the BRD, including the purpose and key objectives of the project.
+This section should include any critical assumptions or constraints highlighted in the document.
+Attached BRD
+Stakeholder Review and Approval
+Please review the Business Requirements Document and provide your approval by signing
+below. Your signature confirms that you agree with the documented requirements and authorize
+the project to proceed based on these specifications.
+Stakeholder Name Role Signature Date Comments (if any)
+[Name] [Role] [Signature] [MM/DD/YYYY] [Comments or feedback]
+[Name] [Role] [Signature] [MM/DD/YYYY] [Comments or feedback]
+[Name] [Role] [Signature] [MM/DD/YYYY] [Comments or feedback]
+Additional Notes
+● Any additional comments or considerations can be noted here.
+● Include a section for addressing any unresolved issues or action items.
+## Notes
+[Additional notes or comments]
+Final Approval
+25
+BRD: 1199 Citizen Services, PSDD
+The undersigned hereby approve the Business Requirements Document and agree to proceed
+with the project as specified.
+Name Role Signature Date
+[Name] [Role] [Signature] [MM/DD/YYY
+Y]
+[Name] [Role] [Signature] [MM/DD/YYY
+Y]
+[Name] [Role] [Signature] [MM/DD/YYY
+Y]
+This format ensures that all relevant stakeholders have the opportunity to review and approve the
+document, making it clear that the project can proceed based on the agreed-upon requirements.
+Adjust the template to fit the specific needs and processes of your organization.
+26
+[0m

@@ -1,0 +1,1046 @@
+CODE: null
+STDOUT: Loading the `pdf` skill and extracting the requested PDF into structured Markdown.
+Locating the target PDF in `temp/` and extracting its text/tables, then formatting the result as structured Markdown.
+Extracting the PDF text and any embedded tables using `pdfplumber`/`pypdf`, then converting that into structured Markdown.
+Extracting the full PDF text across all pages (and attempting table extraction) so I can return a complete, cleaned Markdown version.
+Table extraction is available from the PDF; I’ll now inspect the extracted tables (especially the RBAC matrix and schedules) to convert them into clean Markdown tables.
+
+STDERR: [0m
+> build · gpt-5.4-nano
+[0m
+[0m→ [0mSkill "pdf"
+[0m✱ [0mGlob "temp/temp_1777378428934_brd-final.pdf"[90m in . · 1 match[0m
+[0m✗ [0mglob failed
+[91m[1mError: [0mrg: ./lost+found: Permission denied (os error 13)
+rg: ./var/cache/ldconfig: Permission denied (os error 13)
+rg: ./proc/426/ns: Permission denied (os error 13)
+rg: ./proc/426/fdinfo: Permission denied (os error 13)
+rg: ./proc/426/map_files: Permission denied (os error 13)
+rg: ./proc/426/fd: Permission denied (os error 13)
+rg: ./var/log/private: Permission denied (os error 13)
+rg: ./var/spool/rsyslog: Permission denied (os error 13)
+rg: ./var/spool/cron/crontabs: Permission denied (os error 13)
+rg: ./proc/426/task/426/ns: Permission denied (os error 13)
+rg: ./proc/426/task/426/fdinfo: Permission denied (os error 13)
+rg: ./proc/426/task/426/fd: Permission denied (os error 13)
+rg: ./proc/6/ns: Permission denied (os error 13)
+rg: ./proc/6/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/map_files: Permission denied (os error 13)
+rg: ./proc/6/fd: Permission denied (os error 13)
+rg: ./proc/6/task/21404/ns: Permission denied (os error 13)
+rg: ./proc/6/task/21404/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/21404/fd: Permission denied (os error 13)
+rg: ./proc/6/task/6746/ns: Permission denied (os error 13)
+rg: ./proc/6/task/6746/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/6746/fd: Permission denied (os error 13)
+rg: ./proc/6/task/6745/ns: Permission denied (os error 13)
+rg: ./proc/6/task/6745/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/6745/fd: Permission denied (os error 13)
+rg: ./proc/6/task/6744/ns: Permission denied (os error 13)
+rg: ./proc/6/task/6744/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/6744/fd: Permission denied (os error 13)
+rg: ./proc/6/task/5738/ns: Permission denied (os error 13)
+rg: ./proc/6/task/5738/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/5738/fd: Permission denied (os error 13)
+rg: ./proc/6/task/4810/ns: Permission denied (os error 13)
+rg: ./proc/6/task/4810/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/4810/fd: Permission denied (os error 13)
+rg: ./proc/6/task/4802/ns: Permission denied (os error 13)
+rg: ./proc/6/task/4802/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/4802/fd: Permission denied (os error 13)
+rg: ./proc/6/task/4801/ns: Permission denied (os error 13)
+rg: ./proc/6/task/4801/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/4801/fd: Permission denied (os error 13)
+rg: ./proc/6/task/7/ns: Permission denied (os error 13)
+rg: ./proc/6/task/7/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/7/fd: Permission denied (os error 13)
+rg: ./proc/6/task/6/ns: Permission denied (os error 13)
+rg: ./proc/6/task/6/fdinfo: Permission denied (os error 13)
+rg: ./proc/6/task/6/fd: Permission denied (os error 13)
+rg: ./var/cache/private: Permission denied (os error 13)
+rg: ./proc/2/ns: Permission denied (os error 13)
+rg: ./proc/2/fdinfo: Permission denied (os error 13)
+rg: ./proc/2/map_files: Permission denied (os error 13)
+rg: ./proc/2/fd: Permission denied (os error 13)
+rg: ./proc/2/task/8/ns: Permission denied (os error 13)
+rg: ./proc/2/task/8/fdinfo: Permission denied (os error 13)
+rg: ./proc/2/task/8/fd: Permission denied (os error 13)
+rg: ./proc/31000: No such file or directory (os error 2)
+rg: ./var/cache/apt/archives/partial: Permission denied (os error 13)
+rg: ./proc/2/task/2/ns: Permission denied (os error 13)
+rg: ./proc/2/task/2/fdinfo: Permission denied (os error 13)
+rg: ./proc/2/task/2/fd: Permission denied (os error 13)
+rg: ./proc/30998/ns: Permission denied (os error 13)
+rg: ./proc/30998/fdinfo: Permission denied (os error 13)
+rg: ./proc/30998/map_files: Permission denied (os error 13)
+rg: ./proc/30998/fd: Permission denied (os error 13)
+rg: ./proc/30998/task/30998/ns: Permission denied (os error 13)
+rg: ./proc/1/ns: Permission denied (os error 13)
+rg: ./proc/1/fdinfo: Permission denied (os error 13)
+rg: ./proc/1/map_files: Permission denied (os error 13)
+rg: ./proc/1/fd: Permission denied (os error 13)
+rg: ./proc/30998/task/30998/fdinfo: Permission denied (os error 13)
+rg: ./proc/30998/task/30998/fd: Permission denied (os error 13)
+rg: ./proc/30997/ns: Permission denied (os error 13)
+rg: ./proc/30997/fdinfo: Permission denied (os error 13)
+rg: ./proc/30997/map_files: Permission denied (os error 13)
+rg: ./proc/30997/fd: Permission denied (os error 13)
+rg: ./proc/1/task/1/ns: Permission denied (os error 13)
+rg: ./proc/1/task/1/fdinfo: Permission denied (os error 13)
+rg: ./proc/1/task/1/fd: Permission denied (os error 13)
+rg: ./proc/tty/driver: Permission denied (os error 13)
+rg: ./proc/30997/task/30997/ns: Permission denied (os error 13)
+rg: ./proc/30997/task/30997/fdinfo: Permission denied (os error 13)
+rg: ./proc/30997/task/30997/fd: Permission denied (os error 13)
+rg: ./proc/30995/ns: Permission denied (os error 13)
+rg: ./proc/30995/fdinfo: Permission denied (os error 13)
+rg: ./proc/30995/map_files: Permission denied (os error 13)
+rg: ./proc/30995/fd: Permission denied (os error 13)
+rg: ./proc/30995/task/30995/ns: Permission denied (os error 13)
+rg: ./proc/30995/task/30995/fdinfo: Permission denied (os error 13)
+rg: ./proc/30995/task/30995/fd: Permission denied (os error 13)
+rg: ./proc/30994/ns: Permission denied (os error 13)
+rg: ./proc/30994/fdinfo: Permission denied (os error 13)
+rg: ./proc/30994/map_files: Permission denied (os error 13)
+rg: ./proc/30994/fd: Permission denied (os error 13)
+rg: ./proc/30994/task/30994/ns: Permission denied (os error 13)
+rg: ./proc/30994/task/30994/fdinfo: Permission denied (os error 13)
+rg: ./proc/30994/task/30994/fd: Permission denied (os error 13)
+rg: ./proc/30993/ns: Permission denied (os error 13)
+rg: ./proc/30993/fdinfo: Permission denied (os error 13)
+rg: ./proc/30993/map_files: Permission denied (os error 13)
+rg: ./proc/30993/fd: Permission denied (os error 13)
+rg: ./proc/30993/task/30993/ns: Permission denied (os error 13)
+rg: ./proc/30993/task/30993/fdinfo: Permission denied (os error 13)
+rg: ./proc/30993/task/30993/fd: Permission denied (os error 13)
+rg: ./proc/30984/ns: Permission denied (os error 13)
+rg: ./proc/30984/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/map_files: Permission denied (os error 13)
+rg: ./proc/30984/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30991/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30991/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30991/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30990/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30990/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30990/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30989/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30989/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30989/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30988/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30988/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30988/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30987/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30987/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30987/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30986/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30986/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30986/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30985/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30985/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30985/fd: Permission denied (os error 13)
+rg: ./proc/30984/task/30984/ns: Permission denied (os error 13)
+rg: ./proc/30984/task/30984/fdinfo: Permission denied (os error 13)
+rg: ./proc/30984/task/30984/fd: Permission denied (os error 13)
+rg: ./proc/297/ns: Permission denied (os error 13)
+rg: ./proc/297/fdinfo: Permission denied (os error 13)
+rg: ./proc/297/map_files: Permission denied (os error 13)
+rg: ./proc/297/fd: Permission denied (os error 13)
+rg: ./proc/297/task/297/ns: Permission denied (os error 13)
+rg: ./proc/297/task/297/fdinfo: Permission denied (os error 13)
+rg: ./proc/297/task/297/fd: Permission denied (os error 13)
+rg: ./proc/173/ns: Permission denied (os error 13)
+rg: ./proc/173/fdinfo: Permission denied (os error 13)
+rg: ./proc/173/map_files: Permission denied (os error 13)
+rg: ./proc/173/fd: Permission denied (os error 13)
+rg: ./proc/269/fdinfo: Permission denied (os error 13)
+rg: ./proc/173/task/173/ns: Permission denied (os error 13)
+rg: ./proc/173/task/173/fdinfo: Permission denied (os error 13)
+rg: ./proc/173/task/173/fd: Permission denied (os error 13)
+rg: Permission denied (os error 13)
+rg: ./proc/172/ns: Permission denied (os error 13)
+rg: ./proc/172/fdinfo: Permission denied (os error 13)
+rg: ./proc/172/map_files: Permission denied (os error 13)
+rg: ./proc/172/fd: Permission denied (os error 13)
+rg: ./proc/269/task/269/fdinfo: Permission denied (os error 13)
+rg: ./proc/172/task/172/ns: Permission denied (os error 13)
+rg: ./proc/172/task/172/fdinfo: Permission denied (os error 13)
+rg: ./proc/172/task/172/fd: Permission denied (os error 13)
+rg: ./proc/248/ns: Permission denied (os error 13)
+rg: ./proc/248/fdinfo: Permission denied (os error 13)
+rg: ./proc/248/map_files: Permission denied (os error 13)
+rg: ./proc/248/fd: Permission denied (os error 13)
+rg: ./proc/166/ns: Permission denied (os error 13)
+rg: ./proc/166/fdinfo: Permission denied (os error 13)
+rg: ./proc/166/map_files: Permission denied (os error 13)
+rg: ./proc/166/fd: Permission denied (os error 13)
+rg: ./proc/248/task/334/ns: Permission denied (os error 13)
+rg: ./proc/248/task/334/fdinfo: Permission denied (os error 13)
+rg: ./proc/248/task/334/fd: Permission denied (os error 13)
+rg: ./proc/248/task/248/ns: Permission denied (os error 13)
+rg: ./proc/248/task/248/fdinfo: Permission denied (os error 13)
+rg: ./proc/248/task/248/fd: Permission denied (os error 13)
+rg: ./proc/166/task/170/ns: Permission denied (os error 13)
+rg: ./proc/166/task/170/fdinfo: Permission denied (os error 13)
+rg: ./proc/166/task/170/fd: Permission denied (os error 13)
+rg: ./proc/234/ns: Permission denied (os error 13)
+rg: ./proc/234/fdinfo: Permission denied (os error 13)
+rg: ./proc/234/map_files: Permission denied (os error 13)
+rg: ./proc/234/fd: Permission denied (os error 13)
+rg: ./proc/234/task/234/ns: Permission denied (os error 13)
+rg: ./proc/234/task/234/fdinfo: Permission denied (os error 13)
+rg: ./proc/234/task/234/fd: Permission denied (os error 13)
+rg: ./proc/166/task/166/ns: Permission denied (os error 13)
+rg: ./proc/166/task/166/fdinfo: Permission denied (os error 13)
+rg: ./proc/166/task/166/fd: Permission denied (os error 13)
+rg: ./proc/219/ns: Permission denied (os error 13)
+rg: ./proc/219/fdinfo: Permission denied (os error 13)
+rg: ./proc/219/map_files: Permission denied (os error 13)
+rg: ./proc/219/fd: Permission denied (os error 13)
+rg: ./proc/165/ns: Permission denied (os error 13)
+rg: ./proc/165/fdinfo: Permission denied (os error 13)
+rg: ./proc/165/map_files: Permission denied (os error 13)
+rg: ./proc/165/fd: Permission denied (os error 13)
+rg: ./proc/219/task/219/ns: Permission denied (os error 13)
+rg: ./proc/219/task/219/fdinfo: Permission denied (os error 13)
+rg: ./proc/219/task/219/fd: Permission denied (os error 13)
+rg: ./proc/165/task/165/ns: Permission denied (os error 13)
+rg: ./proc/165/task/165/fdinfo: Permission denied (os error 13)
+rg: ./proc/165/task/165/fd: Permission denied (os error 13)
+rg: ./proc/98/ns: Permission denied (os error 13)
+rg: ./proc/98/fdinfo: Permission denied (os error 13)
+rg: ./proc/98/map_files: Permission denied (os error 13)
+rg: ./proc/98/fd: Permission denied (os error 13)
+rg: ./proc/208/ns: Permission denied (os error 13)
+rg: ./proc/208/fdinfo: Permission denied (os error 13)
+rg: ./proc/208/map_files: Permission denied (os error 13)
+rg: ./proc/208/fd: Permission denied (os error 13)
+rg: ./proc/98/task/98/ns: Permission denied (os error 13)
+rg: ./proc/98/task/98/fdinfo: Permission denied (os error 13)
+rg: ./proc/98/task/98/fd: Permission denied (os error 13)
+rg: ./proc/208/task/260/ns: Permission denied (os error 13)
+rg: ./proc/208/task/260/fdinfo: Permission denied (os error 13)
+rg: ./proc/208/task/260/fd: Permission denied (os error 13)
+rg: ./proc/52/ns: Permission denied (os error 13)
+rg: ./proc/52/fdinfo: Permission denied (os error 13)
+rg: ./proc/52/map_files: Permission denied (os error 13)
+rg: ./proc/52/fd: Permission denied (os error 13)
+rg: ./proc/52/task/52/ns: Permission denied (os error 13)
+rg: ./proc/52/task/52/fdinfo: Permission denied (os error 13)
+rg: ./proc/52/task/52/fd: Permission denied (os error 13)
+rg: ./proc/208/task/259/ns: Permission denied (os error 13)
+rg: ./proc/208/task/259/fdinfo: Permission denied (os error 13)
+rg: ./proc/208/task/259/fd: Permission denied (os error 13)
+rg: ./proc/3522/ns: Permission denied (os error 13)
+rg: ./proc/3522/fdinfo: Permission denied (os error 13)
+rg: ./proc/3522/map_files: Permission denied (os error 13)
+rg: ./proc/3522/fd: Permission denied (os error 13)
+rg: ./proc/208/task/258/ns: Permission denied (os error 13)
+rg: ./proc/3522/task/3526/ns: Permission denied (os error 13)
+rg: ./proc/208/task/258/fdinfo: Permission denied (os error 13)
+rg: ./proc/208/task/258/fd: Permission denied (os error 13)
+rg: ./proc/3522/task/3526/fdinfo: Permission denied (os error 13)
+rg: ./proc/3522/task/3526/fd: Permission denied (os error 13)
+rg: ./proc/208/task/208/ns: Permission denied (os error 13)
+rg: ./proc/208/task/208/fdinfo: Permission denied (os error 13)
+rg: ./proc/208/task/208/fd: Permission denied (os error 13)
+rg: ./proc/3522/task/3525/ns: Permission denied (os error 13)
+rg: ./proc/3522/task/3525/fdinfo: Permission denied (os error 13)
+rg: ./proc/3522/task/3525/fd: Permission denied (os error 13)
+rg: ./proc/3522/task/3524/ns: Permission denied (os error 13)
+rg: ./proc/3522/task/3524/fdinfo: Permission denied (os error 13)
+rg: ./proc/3522/task/3524/fd: Permission denied (os error 13)
+rg: ./proc/189/ns: Permission denied (os error 13)
+rg: ./proc/189/fdinfo: Permission denied (os error 13)
+rg: ./proc/189/map_files: Permission denied (os error 13)
+rg: ./proc/189/fd: Permission denied (os error 13)
+rg: ./proc/3522/task/3522/ns: Permission denied (os error 13)
+rg: ./proc/3522/task/3522/fdinfo: Permission denied (os error 13)
+rg: ./proc/3522/task/3522/fd: Permission denied (os error 13)
+rg: ./proc/189/task/189/ns: Permission denied (os error 13)
+rg: ./proc/189/task/189/fdinfo: Permission denied (os error 13)
+rg: ./proc/189/task/189/fd: Permission denied (os error 13)
+rg: ./proc/2128/ns: Permission denied (os error 13)
+rg: ./proc/2128/fdinfo: Permission denied (os error 13)
+rg: ./proc/2128/map_files: Permission denied (os error 13)
+rg: ./proc/2128/fd: Permission denied (os error 13)
+rg: ./proc/2128/task/2128/ns: Permission denied (os error 13)
+rg: ./proc/2128/task/2128/fdinfo: Permission denied (os error 13)
+rg: ./proc/2128/task/2128/fd: Permission denied (os error 13)
+rg: ./proc/2127/ns: Permission denied (os error 13)
+rg: ./proc/2127/fdinfo: Permission denied (os error 13)
+rg: ./proc/2127/map_files: Permission denied (os error 13)
+rg: ./proc/2127/fd: Permission denied (os error 13)
+rg: ./proc/2127/task/2127/ns: Permission denied (os error 13)
+rg: ./proc/2127/task/2127/fdinfo: Permission denied (os error 13)
+rg: ./proc/2127/task/2127/fd: Permission denied (os error 13)
+rg: ./proc/429/ns: Permission denied (os error 13)
+rg: ./proc/429/fdinfo: Permission denied (os error 13)
+rg: ./proc/429/map_files: Permission denied (os error 13)
+rg: ./proc/429/fd: Permission denied (os error 13)
+rg: ./proc/429/task/429/ns: Permission denied (os error 13)
+rg: ./proc/429/task/429/fdinfo: Permission denied (os error 13)
+rg: ./proc/429/task/429/fd: Permission denied (os error 13)
+rg: ./var/lib/ubuntu-advantage/apt-esm/var/lib/apt/lists/partial: Permission denied (os error 13)
+rg: ./proc/427/ns: Permission denied (os error 13)
+rg: ./proc/427/fdinfo: Permission denied (os error 13)
+rg: ./proc/427/map_files: Permission denied (os error 13)
+rg: ./proc/427/fd: Permission denied (os error 13)
+rg: ./proc/427/task/427/ns: Permission denied (os error 13)
+rg: ./proc/427/task/427/fdinfo: Permission denied (os error 13)
+rg: ./proc/427/task/427/fd: Permission denied (os error 13)
+rg: ./var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-wsl-pro.service-s96hdS: Permission denied (os error 13)
+rg: ./var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-timesyncd.service-BOLOy5: Permission denied (os error 13)
+rg: ./var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-logind.service-CMyuuM: Permission denied (os error 13)
+rg: ./var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-polkit.service-m4p2Er: Permission denied (os error 13)
+rg: ./var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-resolved.service-S288qq: Permission denied (os error 13)
+rg: ./var/lib/snapd/void: Permission denied (os error 13)
+rg: ./var/lib/private: Permission denied (os error 13)
+rg: ./var/lib/polkit-1: Permission denied (os error 13)
+rg: ./proc/6283/ns: Permission denied (os error 13)
+rg: ./proc/6283/fdinfo: Permission denied (os error 13)
+rg: ./proc/6283/map_files: Permission denied (os error 13)
+rg: ./proc/6283/fd: Permission denied (os error 13)
+rg: ./var/lib/snapd/cookie: Permission denied (os error 13)
+rg: ./proc/6283/task/6283/ns: Permission denied (os error 13)
+rg: ./proc/6283/task/6283/fdinfo: Permission denied (os error 13)
+rg: ./proc/6283/task/6283/fd: Permission denied (os error 13)
+rg: ./var/lib/apt/lists/partial: Permission denied (os error 13)
+rg: ./proc/6281/ns: Permission denied (os error 13)
+rg: ./proc/6281/fdinfo: Permission denied (os error 13)
+rg: ./proc/6281/map_files: Permission denied (os error 13)
+rg: ./proc/6281/fd: Permission denied (os error 13)
+rg: ./proc/6281/task/6281/ns: Permission denied (os error 13)
+rg: ./proc/6281/task/6281/fdinfo: Permission denied (os error 13)
+rg: ./proc/6281/task/6281/fd: Permission denied (os error 13)
+rg: ./proc/15816/ns: Permission denied (os error 13)
+rg: ./proc/15816/fdinfo: Permission denied (os error 13)
+rg: ./proc/15816/map_files: Permission denied (os error 13)
+rg: ./proc/15816/fd: Permission denied (os error 13)
+rg: ./run/sudo: Permission denied (os error 13)
+rg: ./run/user/1000/systemd/inaccessible/dir: Permission denied (os error 13)
+rg: ./proc/15816/task/15816/ns: Permission denied (os error 13)
+rg: ./proc/15816/task/15816/fdinfo: Permission denied (os error 13)
+rg: ./proc/15816/task/15816/fd: Permission denied (os error 13)
+rg: ./run/systemd/inaccessible/dir: Permission denied (os error 13)
+rg: ./run/systemd/propagate/systemd-udevd.service: Permission denied (os error 13)
+rg: ./run/systemd/propagate/systemd-resolved.service: Permission denied (os error 13)
+rg: ./run/systemd/propagate/systemd-timesyncd.service: Permission denied (os error 13)
+rg: ./run/systemd/propagate/systemd-logind.service: Permission denied (os error 13)
+rg: ./run/systemd/propagate/polkit.service: Permission denied (os error 13)
+rg: ./run/systemd/propagate/wsl-pro.service: Permission denied (os error 13)
+rg: ./proc/15815/ns: Permission denied (os error 13)
+rg: ./proc/15815/fdinfo: Permission denied (os error 13)
+rg: ./proc/15815/map_files: Permission denied (os error 13)
+rg: ./proc/15815/fd: Permission denied (os error 13)
+rg: ./proc/15815/task/15815/ns: Permission denied (os error 13)
+rg: ./proc/15815/task/15815/fdinfo: Permission denied (os error 13)
+rg: ./proc/15815/task/15815/fd: Permission denied (os error 13)
+rg: ./mnt/c/Windows/WUModels: Permission denied (os error 13)
+rg: ./sys/kernel/debug: Permission denied (os error 13)
+rg: ./usr/lib/modules/6.6.87.2-microsoft-standard-WSL2/lost+found: Permission denied (os error 13)
+rg: ./sys/kernel/tracing: Permission denied (os error 13)
+rg: ./tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-logind.service-dWFFCQ: Permission denied (os error 13)
+rg: ./mnt/c/Windows/appcompat/UA: Permission denied (os error 13)
+rg: ./mnt/c/Windows/appcompat/Programs: Permission denied (os error 13)
+rg: ./mnt/c/Windows/appcompat/Backup: Permission denied (os error 13)
+rg: ./mnt/c/Windows/appcompat/appraiser: Permission denied (os error 13)
+rg: ./mnt/c/Windows/appcompat/AIDD: Permission denied (os error 13)
+rg: ./mnt/c/Users/SureshKumar1: Permission denied (os error 13)
+rg: ./mnt/c/Windows/CSC: Permission denied (os error 13)
+rg: ./tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-resolved.service-rGEXLH: Permission denied (os error 13)
+rg: ./tmp/snap-private-tmp: Permission denied (os error 13)
+rg: ./tmp/systemd-private-211babcb84e1404881f1496e8650d842-wsl-pro.service-O2JRd8: Permission denied (os error 13)
+rg: ./tmp/systemd-private-211babcb84e1404881f1496e8650d842-polkit.service-pWEpFv: Permission denied (os error 13)
+rg: ./tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-timesyncd.service-DOkzGP: Permission denied (os error 13)
+rg: ./root: Permission denied (os error 13)
+rg: ./etc/credstore: Permission denied (os error 13)
+rg: ./etc/polkit-1/rules.d: Permission denied (os error 13)
+rg: ./etc/credstore.encrypted: Permission denied (os error 13)
+rg: ./etc/ssl/private: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Packages: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/Temp/PSScriptOutputs: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/Task: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/SenseNDR: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/SenseCM: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/Platform: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/ImageCache: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/Downloads: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/DLP: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/DataScan/Classification: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/DataCollection: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/Cyber: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender Advanced Threat Protection/Cache: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/Support: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/Scans: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/Quarantine: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/Payloads: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/Network Inspection System: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/LocalCopy: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/Features: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/DLPCache: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows Defender/Clean Store: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WSAIFabric: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WindowsApps: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/wfp: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;_cf1995091e726327ebcd6b924f91e445b3f82f_00000000_3e120ce5-4ffc-422d-ad19-9b64b21f68dc: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;_15b18d8387cfecb07daa30e4168fda1ac6c24e64_00000000_bce870c6-c971-4568-92df-7d93a663f0e5: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;_15b18d8387cfecb07daa30e4168fda1ac6c24e64_00000000_34026623-0489-4b9c-bd1f-cd6d74e8dec0: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;ScanForUp_4edad8ec7e34a14dacf0a7c64f1f3b5a29e3b8_00000000_2bffbc9e-d57e-4b4c-9cf7-a8f0da906387: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_f5ebd41cf0a0eb20aa183ee929b140622ebe981d_00000000_3fec7d80-c6f5-4113-abc7-1ee81bec0243: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_f27bdb6ebbee5cf9228c44adf51793fb3d944b73_00000000_f37786ea-1ef5-4f86-9bf8-6c35b6dbf039: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_f27bdb6ebbee5cf9228c44adf51793fb3d944b73_00000000_d460b852-a537-42a9-b324-f4594248ffdc: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_f27bdb6ebbee5cf9228c44adf51793fb3d944b73_00000000_b6017bff-0635-4132-b624-0337b4b1d47b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_f27bdb6ebbee5cf9228c44adf51793fb3d944b73_00000000_a6b6b1c6-3c91-430e-bb7b-036382842506: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e987ac909daff9f3831f1128c918b97055f590bd_00000000_c5ffadd7-e760-404d-8999-6e11aa6f23e8: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e987ac909daff9f3831f1128c918b97055f590bd_00000000_7621fce1-d24a-4439-a56b-6111efaad616: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e987ac909daff9f3831f1128c918b97055f590bd_00000000_6bbc37b8-eff4-467d-8638-416cca4b9c7b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e987ac909daff9f3831f1128c918b97055f590bd_00000000_4a3968da-d433-4cfa-953f-ca5b2dcaee15: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e987ac909daff9f3831f1128c918b97055f590bd_00000000_4647d09b-25a7-46bc-9d4c-ae1d01b783f7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e987ac909daff9f3831f1128c918b97055f590bd_00000000_2a106c05-2b67-4d00-a40d-5f524f0e18ee: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e987ac909daff9f3831f1128c918b97055f590bd_00000000_1b5e75a4-188d-40cf-9008-ef38f0f05ca3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e72331c55dc5066b13423aa3325520c34e4631_00000000_41152c1a-cf74-45cb-abe7-11704c7e4599: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e4b74210496bb9bf53aa6cc77c5cf177be419a26_00000000_e3745256-9c62-4f7d-9413-1608a60f6aa7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e4b74210496bb9bf53aa6cc77c5cf177be419a26_00000000_8fa9799f-bf56-4f27-8c5d-40bd0d97d6d5: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e4b74210496bb9bf53aa6cc77c5cf177be419a26_00000000_7f86e379-13d1-409b-a2d3-9c83a5d5910c: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/HP/HP Touchpoint Analytics Client: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_e4b74210496bb9bf53aa6cc77c5cf177be419a26_00000000_7611d20c-2e2b-4d91-8d3a-8fbda7f5668e: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_f2407763-38ac-483c-b9a1-6ba65531ebaa: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_bb8ee7dd-8033-413d-a337-5bbb6be6239e: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_ac99f753-1746-4729-b235-23c19fcd2671: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_a400bb7d-eaf2-4e21-aed7-4aa147473a79: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_a2f57151-e7bb-4c7b-9849-2e2b44160c3e: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_91c948ea-aecc-4745-8ab7-0b0142135909: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_8a4c39d4-1057-4ad5-98bd-73f1c338c1a1: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_4571238d-b83b-49b5-b39c-344be6eea68a: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_3b1d0895-bbcf-4d82-a9a1-ba5a122cf059: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_360ba814-7785-4acd-b524-be36a46925c5: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/GetSupportService_Dameware/SysMonitor: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_2ada4809-d00f-4428-adb4-b753fb94cd06: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/GetSupportService_Dameware/SettingsData: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_24dab25c-187f-4d8a-81a6-1401b2a2b549: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_1f9dbaa1-2237-41e6-ad25-f2e0733f6205: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_1f09eeef-f5d7-4aea-ad87-be7ec63d523f: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_14200c8b-7e67-429f-a87b-b89f2fb4f543: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_cf43bcbe6b74f9625c109e6defcde4bf36944c_00000000_0d05fec6-2863-440e-b3f9-81f48e1eb408: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_b15039aac73df5466b4b9ea88eed486de2c8c_00000000_b3a02d6b-029d-4685-904c-0e1fa9c96242: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_b01935ff109732fd836740f2d7a44c488909f84_00000000_ede28d01-bb91-464d-9a01-1896aa624563: Permission denied (os error 13)
+rg: ./mnt/c/PerfLogs: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_b01935ff109732fd836740f2d7a44c488909f84_00000000_e09cc0db-4cb0-4bf2-8b5f-7b2f9c63d900: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_b01935ff109732fd836740f2d7a44c488909f84_00000000_b944b60d-cf0d-450a-8040-574670e2bd97: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_b01935ff109732fd836740f2d7a44c488909f84_00000000_8eb581f9-4fde-4f36-9199-06b79ca80b69: Permission denied (os error 13)
+rg: ./mnt/c/Intel/IntelOptaneData: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_b01935ff109732fd836740f2d7a44c488909f84_00000000_8d6250e1-652f-46ef-8017-7949017f78f2: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_8efa726635d58f1f2595d983b3faa1d7311a572c_00000000_0512f47e-5519-4e96-9aaf-c81bb42388c6: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_85563fc378cc7ddbe27266e68413b11fdbaee430_00000000_f9bf86d5-3301-4eea-8518-a053669a7d76: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_85563fc378cc7ddbe27266e68413b11fdbaee430_00000000_ede876be-b259-4044-b11c-fc327b35ec43: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_85563fc378cc7ddbe27266e68413b11fdbaee430_00000000_d387cacf-fd1c-4c10-8b8c-e3b8f185327d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_85563fc378cc7ddbe27266e68413b11fdbaee430_00000000_82c94655-790d-4298-8f85-0d7f58dddaa6: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_85563fc378cc7ddbe27266e68413b11fdbaee430_00000000_7be41816-78b4-4b71-910f-c9cd933510d3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_85563fc378cc7ddbe27266e68413b11fdbaee430_00000000_5ab92c3f-a664-43f5-987d-7a8edc0b01fa: Permission denied (os error 13)
+rg: ./mnt/c/$Recycle.Bin/S-1-5-21-3152381426-148328061-936776463-1000: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7f73dc1fd4578aeb9c7d832d9436ee5de361ab_00000000_e2ff0dac-5b66-4adb-8cf3-6d59f61e6685: Permission denied (os error 13)
+rg: ./mnt/c/$Recycle.Bin/S-1-5-18: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7f73dc1fd4578aeb9c7d832d9436ee5de361ab_00000000_af21b46c-154a-4006-b2dc-5033e5495491: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Diagnosis: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7f73dc1fd4578aeb9c7d832d9436ee5de361ab_00000000_26267f8c-4feb-454d-9381-402e92cd7b60: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7edf4f2fa186855bb36748c59834d79dcd4bd42f_00000000_fa333dd1-5f66-4abe-988b-583a61a7048c: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7edf4f2fa186855bb36748c59834d79dcd4bd42f_00000000_ae0f518d-f9ff-4953-8fcd-6c1720d14d15: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/Power Efficiency Diagnostics: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7edf4f2fa186855bb36748c59834d79dcd4bd42f_00000000_9134b7fa-bf5c-4ed7-98fa-369fca740d9d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7edf4f2fa186855bb36748c59834d79dcd4bd42f_00000000_2a73edf6-ab30-4418-be31-208feb079257: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7d8b20a9a7382dbf07d59888e65e8183024c65e_00000000_1e225272-9b39-4217-a228-c3a4525d408f: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7d8b20a9a7382dbf07d59888e65e8183024c65e_00000000_02cbb0b7-9feb-41a6-a439-060380d3b450: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7cadf4ac8c2a4ac7c1b5482109b6947669f9acc_00000000_fa6b3f08-53ab-4da5-98e9-75985d26e3f0: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/PackagedEventProviders: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_7cadf4ac8c2a4ac7c1b5482109b6947669f9acc_00000000_26238e53-d2b9-414b-9c5e-5cd34b1798d0: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_735821a325a68163486f6a5148d9f58b98dec9_00000000_06bdd386-d2ef-4c92-9244-f8a0b0f5aad3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_735821a325a68163486f6a5148d9f58b98dec9_00000000_047011bd-7900-44b1-8ed2-8c94ce2b0201: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_69b5b6d3c673b0d7751edd60e9869cca677dbc94_00000000_a4f34657-fafd-4b74-963c-961a0988a6fc: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/Models: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/LfSvc: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_4988d212e96cf32160fa5d47553ee7d6971830be_00000000_ef550040-2660-47eb-9d19-9a7d4214395e: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/Hyper-V: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_Update;MoUpdateO_29b719baaf5ec92f57a05be7a6d45e95bba19dc_00000000_d3bce330-eaf8-4859-a556-233cc6be3d91: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_msedgewebview2se_b58cec83cf71bf64cf85fccdeb31789ab3a2326_00000000_35006f76-02b9-4f0f-b8d9-d366e8ff9d62: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_msedgewebview2se_53f2612c28746864b132b3a95673d1836fb1486_00000000_ba3ad9e5-e28a-4f4f-b548-89e01f78bae3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_MicrosoftEdgeUpd_ba1b58b3ecde5815e8722828f5d4ca3184ec18c1_00000000_1a422e20-f8b2-4fd0-98d7-7ec2e7c43d35: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_MicrosoftEdgeUpd_b14c3ad8345ce91c15fc78b2915ae952944597_00000000_dd0d88ee-f394-4dc5-8f15-81d2f9f3527b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_MicrosoftEdgeUpd_77aa7230eab1d0a898d019a05290d0490417491_00000000_a837d87f-0ed7-4a75-81af-02e0a8993b7f: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_MicrosoftEdgeUpd_2fa6e727e0fae3b8f9a612858cd127adc4597f2_00000000_377b72e0-1455-4aa0-929e-8069ceef8ba4: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/NonCritical_MicrosoftEdgeUpd_1fa337f886c2a99e3fe1966252a053b099a429_00000000_9f97010b-fd7c-46b5-b079-cf3525fe6084: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Kernel_15e_fc329e6c9dbc7ec91d25cb704bd9067ecc3ef2e_00000000_cab_dcc7da6c-7f14-428c-aac7-62226f1ca9cb: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_msrdc.exe_93aa123c19e326e5f196d85feeecfff8aeef1f52_9345e8e3_6298ae8a-d020-4ce5-b2a1-3763e8cf4727: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Crypto/SystemKeys: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.8247__e8f9487f5735ece7214d4b852f0c79828d3babf_00000000_c02c0033-b7e9-4953-8c5e-fd03a5ff17de: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.8247__16d9b74c1115c8db35b5c702628e9f0cdea2c74_00000000_275c8ea7-6689-4c69-9fd3-edccd538c8ec: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.8035__e9d2dbe44fae792dba46e4cd20edf41b90745bbf_00000000_f39dddde-48d2-49b2-bd55-21aacc8ef5a2: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.8035__bf2c85d8f327ab24c63c6ceec52b16afa324935_00000000_db5ee6c9-0ea9-4c25-a1db-c8afb5325d18: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.7839__adcd45a1cbcce55932cdf6c436b353dfc4c257_00000000_b785cbe9-bc4d-4122-aad3-e9bdc44eb1b5: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.7839__ab1427b3d931dec26a67e6038da1dd95f3a5315_00000000_a1b8bfbf-2218-4c2d-937c-563d35d3bb78: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.7839__94a1d0b0687ae541879a94407ee96a411ece34d_00000000_af62b026-0fc4-46a1-88e7-1eb7903f6b98: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.7295__76c2bf333959b7935162c71f5bc9d8f1ddb679_00000000_f2873a19-982b-480a-9eae-3a8ee9de3640: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.7295__4073ab35d4ab9220efdb44be4ac44aefd811ee_00000000_43e63f61-d742-4d40-8e78-528d13d0fbb0: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.7295__1b4fc962db397f499aa5176ffd1c61be3972708c_00000000_e08a89b0-6c44-4d52-ad38-a8f85ef1dba8: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Crypto/PCPKSP/WindowsEK: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/Critical_10.0.26100.2890__986d3bd191a01bb145849c58b805e3d1ead8a4_00000000_00f08631-a38b-4831-b0a1-a8580a021de3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Crypto/PCPKSP/WindowsAIK: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_RtkAudUService64_c037e8a06f16a7188a5aff68b2b697d87ec4b_c64b2644_971ba2f3-0e7d-4773-a1bf-f97ff5d27264: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Crypto/DSS/S-1-5-18: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_d6ce29e4-a3b9-42b2-acf7-7f9384590244: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_d2ef9490-7f6f-4f99-91e8-e6f132d0885d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_97db3b4f-ba91-43f3-8c0e-a03a98c7e6ad: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_86c0e467-9754-422f-9c01-327a57dd6418: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_72053780-da3a-4884-b682-b1841da65ba5: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_4e4d7278-ddfe-4f8a-8c44-3348e351191d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_492cbdb1-3886-4f4d-bb6e-64ad12ebaa2a: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_25738ca1-6e6b-4b13-ab6f-9d49be7adb4b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_python.exe_f6f8cba439f04c2feaf7bdb773d499adeeadd0_ffcdfcec_011fbf0a-fd16-4eda-b625-b7c21d4b259e: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_Obsidian-1.12.7._2212737d8741ad27e9a25dde2e349333f8668175_f3ea5090_729c6d0f-9373-40c0-8457-32c5d206e001: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_MyZenV2s.exe_df5f5773b825efa2f44849b531f9e8dbf8742b_6d70119c_a2fb0225-5c3d-46d0-965a-136cec006a08: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/CapabilityAccessManager: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_MyZenV2s.exe_df5f5773b825efa2f44849b531f9e8dbf8742b_6d70119c_118b57d6-3eea-4fe5-86f8-5c28970c4867: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_f36bfc2b-88bb-4a8a-bacd-f44c9feaa517: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/AppRepository: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_f07c8596-dd75-4ebf-8351-fb2593fce003: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_eb0d6499-dabe-46fc-abbb-62b5910542ac: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_e4fb872c-09a4-4b85-aab7-4ec086464c46: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_dd953490-59a3-448e-ae2d-a13d1b75fb52: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_d9b75301-a592-4a23-b43c-37bde7bbb945: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_cc4683f0-129c-45c4-a6cf-b23fef112328: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_c771abff-b8fa-44dd-a6a3-042f6c30c0c2: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_c5c92a03-0eab-438d-8e78-dc52f4049807: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_bc84a5ff-e558-4fe9-a61e-9b1d2f70a11b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_b1f75870-62b1-48be-bfd4-46506bd9edd7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Search/Data: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_adb2cac7-3c57-4937-9561-411681b5cc30: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_8daec6fc-1704-495d-86f1-00df9f08a926: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Provisioning/AssetCache: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_8b39d7af-b267-4970-bdd4-a01ecccc0c3a: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_81ad87de-5eae-4afd-b43d-9167f60b2411: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_7d375580-cc99-462c-8ea4-4b0757f6f1ac: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/SmsRouter: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_76a3ce70-4a4c-4315-a879-ef732ad5003d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_8a87fc2ed97e6e7bfb3903c6ea9f513c439de_bd381fdf_6ebc3f8b-1c3d-4fa2-ab37-24516fc16c0d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_6fc41a62-3ad4-4384-9ba7-2a45eec36528: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_8a87fc2ed97e6e7bfb3903c6ea9f513c439de_bd381fdf_590c9b36-ee60-4cd5-8906-819a0c5d5a7e: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_6b7148e9-ee2b-4990-92f4-aba6861f1f47: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_8a87fc2ed97e6e7bfb3903c6ea9f513c439de_bd381fdf_1fd07805-525c-4414-9d34-75f399694dc7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_6639261e-da83-4276-8494-b666b723313d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_3362bb1617f09e693ce8c2395291cb795205b5a_76448615_ee89bcd2-8dc8-4de7-9220-7d5aabe11aae: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_5e107aba-771e-4950-93bf-642afc235383: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_3362bb1617f09e693ce8c2395291cb795205b5a_76448615_da81c84e-97b5-4c4d-99cc-bec7b63819af: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_58db251f-c2f6-49f0-aa31-ddeee24b3a5d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_3362bb1617f09e693ce8c2395291cb795205b5a_76448615_a15310f6-c069-46c0-a369-84fca45ef1c5: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_5861dfdb-9dce-4ffb-bea7-8d36c63156b4: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_3362bb1617f09e693ce8c2395291cb795205b5a_76448615_33edd992-2034-4fb9-9e68-20a6856b5fd3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_5758c90d-f715-4990-88e4-a14f1005215a: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_e85c2666cc15193adb3f1a7bbb1b2813cce3ade_adabcf33_a554cb5e-22f8-4eec-864d-24ed60eb977c: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_56b3ffb7-b370-4837-a03d-368e56196df1: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_e85c2666cc15193adb3f1a7bbb1b2813cce3ade_adabcf33_6bce049b-7451-4570-b5f5-3cb8badbf9f1: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_488b2a8c-f8e8-4e10-af0f-53a25bd11a60: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_b4940acf6468ab1122520229afc4a4cfe35eefe_2c75b216_f24b375d-6751-4091-a779-f39b5567f0cb: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_44bda944-c734-4b1c-8d77-c9eeffc88c99: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_ae6d4d6c7a527a9abd7ce13a14b285ebd477d8b_adabcf33_2ae7837b-c58c-4716-9d67-e80f540a1ae8: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_3d7415b6-da86-4553-81c8-6d2f6a5aaaee: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_ad2db37896195d1deedfe5183fe6f49a70a6_c535a5fe_e20b49f9-0e3f-47a9-8dce-dbbcb8214ff3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_3954acb1-d3b6-4806-b62d-3da539740fa6: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_ad2db37896195d1deedfe5183fe6f49a70a6_c535a5fe_31bc199d-d1ed-45a0-ab20-e2ad8fa99105: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_378f5078-0236-4de5-a293-133145e67140: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_8f478545e5b15a8df5a9868bb4957ce4527b0b_32870f91_0d349173-83af-46ce-9e4b-91c07741ec17: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_36094b62-ddba-4dce-b3f1-890463903f35: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_5a3320e94f8534a4c8878b59c4e1d94bd806924_2c75b216_a6777640-8dfb-441d-8340-b8ae1b3f4d39: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_3352ef18-a1ce-4ea9-a3ce-2f72331aac91: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_55477e8c095baa0e2686bd7c8bc64b7184723a_2c75b216_fd2b63db-d8fe-441d-9b0f-1dba0d3808f7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_19e179e9-bf61-4a80-bc25-69dceb431566: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_55477e8c095baa0e2686bd7c8bc64b7184723a_2c75b216_b6b92a5b-b75f-4713-8f9e-d7a7d4145e38: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_190c23ec-76d7-45a3-abc6-5189fd598ced: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_55477e8c095baa0e2686bd7c8bc64b7184723a_2c75b216_835ba20e-76fb-403e-8086-dec28c5b03f2: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_08bed427-9511-4e24-9c8b-34b7883fc5cb: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_55477e8c095baa0e2686bd7c8bc64b7184723a_2c75b216_73ead6b2-eb29-44e1-9c92-2ae2812fb775: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_ef1b2c2379d575362b644f5f825e6f584c12d2d_bd381fdf_061bb7d6-1861-49bd-947e-2c2705618861: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_55477e8c095baa0e2686bd7c8bc64b7184723a_2c75b216_3a26ff0e-885c-4abe-b03a-495093f96d0c: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_e18d632661da3d08a9815d588dc754138ae8c4_bd381fdf_37381b90-af09-4dce-b208-ece774e6875d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_55477e8c095baa0e2686bd7c8bc64b7184723a_2c75b216_3a122f21-c77c-40cb-a6da-0846b1355fef: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_fffe169d-6d08-4b94-b64e-a272a0e031d4: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_55477e8c095baa0e2686bd7c8bc64b7184723a_2c75b216_10fd1a47-efeb-4582-8537-1eae38962de5: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_f9897f9d-6af6-40a8-a2f1-82ae34c032c7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Network/Downloader: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_LogonUI.exe_15d65b4b952e735e1715f722d7439ba36498a3fe_c535a5fe_3acbd9bb-a1db-4b1b-8cd7-e805acc73df9: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_f7ed62e1-4ec7-4f4d-820f-f36a5747f921: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_DllHost.exe_adb93a507aa1137edce14da0b4fe5fd61364522e_be09c598_82c17217-eabb-4788-b69d-569e179590ec: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_f7689627-2577-4c42-80d6-908f80447b89: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_DllHost.exe_adb93a507aa1137edce14da0b4fe5fd61364522e_be09c598_5c6d9eba-5468-4ec6-8590-f7cca4046b5b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_f35d3f38-1ca1-41f0-b977-fe5339027009: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_DllHost.exe_adb93a507aa1137edce14da0b4fe5fd61364522e_be09c598_0d332d2a-0964-4aaf-9b74-0e10f7e28aa8: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_eb2ffe19-092b-4d2d-848c-35056fc0fa99: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_DllHost.exe_adb93a507aa1137edce14da0b4fe5fd61364522e_be09c598_069d444a-d224-42b4-8d4b-e7694d9ac977: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_e9678c2f-203d-48f1-a367-fdcfe75c976d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_e7ea4af5-9325-4e70-80f3-0ec4848f885d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_ClipRenew.exe_2ded212a57a49b6aff99eb3aaf7b3f1643f139_761c0002_b2d55b08-5121-48f0-a21b-10516db6070a: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_e577416b-a513-460d-8f5d-ca362746bb78: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_AdobeSystemsInco_21c8544b97ab999979aa1188244771eccb9c26d_a32810c7_4bc1c2e5-3394-48da-8423-3f458ef91a17: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_de668f46-c276-434d-a36a-0374107dc689: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_cf84bb79-941d-4c38-98ed-e85540cc6504: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_c57e65ea-af79-451f-add5-9ae7643d8da3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_bf38ff50-2ec2-45ae-9a84-e7b9d2dbb595: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_bcb87fb9-8c7d-4eee-a4c8-eef42b17d391: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_b6756093-47cc-40a9-b2a7-cc1fee12071d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/SystemData: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_b500b022-4c44-4d8f-b316-6c8d616aaba3: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_21e77f85-99a4-40bf-8db2-25fcde198cd4: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_949c9a88-3748-4dab-ae05-c62dec29bb17: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_1f046d82-fbfe-43d1-8ff1-8bd0cbffb0e7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_7b4993dc-a4df-4e6d-b3b0-cd77e80ae0c1: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_1d72731f-fe6c-48b1-9818-d84b2fbce256: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_79cc47fd-047e-4bca-9f2a-1ccf6e6f5716: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_1b7655e9-a5cd-49b9-b91d-9d5da14c40c7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_1a396adc-907a-4dbb-9c9b-ae5475dce36c: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_79b8c411-e990-4433-aa1a-f398b6f78eaf: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_4598c022-b4de-49b3-a10d-1d131fbddb6b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_18ca491e-9271-45cb-91e8-b24ac9b77fff: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_795be2d1-d9f1-4b32-a879-a9ed70a4a482: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_42373a37-da1b-411c-9e7a-eac66df74f3b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_0c8a4bbb-8314-4133-bd55-9f02ec43c37b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_75fd20e4-afb9-43ea-ba74-ff670de0b724: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_41f36a6a-c468-4fd7-b032-c3d021df9a0d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_73e58fc3-5f61-470d-a069-a62ab5863317: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_09cceee2-d030-4d55-9a7e-5220205ecc91: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_3c5ddea5-92f8-43fc-a94e-3c6358a54b2d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_736ea4d5-a005-4de0-81f4-029f257efb61: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_e03b49b4-7b48-4d91-b8cf-d516a5f9c9de: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_38e7c195-e0a6-4329-b422-bed2eee6a399: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_ce6eb27f-2e99-47c7-88bb-00ea5674fe54: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_7058f295-4d83-4dae-acfd-e04d9a422c4f: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_386e3cad-a100-4249-bafd-a4a1d43da594: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_c833dbb3-07a9-491d-be1f-44039820f01c: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_6fece11f-9e68-4ea2-85ad-016f52904421: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_30804980-a1f3-4b7c-830c-3cb51d59d14b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_c3463489-bcad-4d98-be56-21ed55f56caf: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_6ef010d7-f37c-4eab-b639-3c163eea0e71: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_2f3b7f20-98dd-44ec-8762-cdffc9dc437b: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_9588a31e-fe11-408c-9e19-baf5592168d2: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_60238ba0-b4bd-4144-8a78-4fd8a8fc2392: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_28bf6d9b-c9c3-470c-9f09-e3aa9280633e: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_8ddf0d63-b03c-47f7-a680-8ada43782b61: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_5ec512a3-44b0-41ac-b520-6981fb062dfa: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_23dba81e-cf9b-45ef-91b3-6e469707a416: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_8afd0742-a3ee-4ba9-976d-946b707f8d81: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_d1d11f9c6cf9331b77c42f894a8e4fe955167895_bd381fdf_59f0b289-d55c-4b88-bd2d-e331ffec7888: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_892d27c2-56af-4d35-9439-2d4a72af1c1d: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_7d44fd48-d1db-41a2-a0b9-3f5e8a80c573: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_61e7dc84-7b34-40f1-91b6-d60674cd3d4c: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_50718126-dfc9-4427-bb1a-348c71b811a7: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_4ff96059-e107-4b1e-a559-a5d1d0d09f7a: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_31039b08-4658-4bbb-a02a-dc2f5df94188: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_2916d1ac-1efb-40c2-a2c7-92b05ee6c3b8: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_25d21329-ea7b-4647-b001-ec77939afb81: Permission denied (os error 13)
+rg: ./mnt/c/ProgramData/Microsoft/Windows/WER/ReportArchive/AppCrash_msiexec.exe_be23e84742891a348ff5d5e3be50a53ebeaa1977_bd381fdf_0f0e8056-155c-4e25-a52f-fa7afa903d72: Permission denied (os error 13)
+rg: ./mnt/c/Windows/Prefetch: Permission denied (os error 13)
+rg: ./mnt/c/Windows/PLA/Templates: Permission denied (os error 13)
+rg: ./mnt/c/Windows/PLA/Rules: Permission denied (os error 13)
+rg: ./mnt/c/Windows/PLA/Reports: Permission denied (os error 13)
+rg: ./mnt/c/Windows/ModemLogs: Permission denied (os error 13)
+rg: ./mnt/c/Windows/Microsoft/Windows/Models: Permission denied (os error 13)
+rg: ./mnt/c/Windows/Logs/Telephony: Permission denied (os error 13)
+rg: ./mnt/c/Windows/Logs/SystemRestore: Permission denied (os error 13)
+rg: ./mnt/c/Windows/LiveKernelReports: Permission denied (os error 13)
+rg: ./mnt/c/Windows/Temp: Permission denied (os error 13)
+rg: ./mnt/c/Windows/ServiceState: Permission denied (os error 13)
+rg: ./mnt/c/Windows/ServiceProfiles/SamanageAgent: Permission denied (os error 13)
+rg: ./mnt/c/Windows/ServiceProfiles/NetworkService: Permission denied (os error 13)
+rg: ./mnt/c/Windows/ServiceProfiles/LocalService: Permission denied (os error 13)
+rg: ./mnt/c/Windows/security/cap: Permission denied (os error 13)
+rg: ./mnt/c/Windows/security/audit: Permission denied (os error 13)
+rg: ./mnt/c/Windows/Resources/Themes/aero/VSCache: Permission denied (os error 13)
+rg: ./mnt/c/Windows/Provisioning/Autopilot: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SysWOW64/Tasks: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SysWOW64/Configuration: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SysWOW64/config: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SysWOW64/sru: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SysWOW64/Com/dmp: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SystemTemp: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SysWOW64/NetworkList: Permission denied (os error 13)
+rg: ./mnt/c/Windows/SysWOW64/Msdtc: Permission denied (os error 13)
+rg: ./mnt/c/Program Files (x86)/Microsoft Intune Management Extension/Content/Staging/e468e2d3-fe46-4716-9069-1c29f061dc72_1: Permission denied (os error 13)
+rg: ./mnt/c/Program Files (x86)/Microsoft Intune Management Extension/Content/Staging/22c342d2-956b-4351-a1b2-a99aa387d39c_1: Permission denied (os error 13)
+rg: ./mnt/c/Program Files/WindowsApps: Permission denied (os error 13)
+rg: ./mnt/c/Program Files/Windows Defender Advanced Threat Protection/Classification/Configuration: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/WebThreatDefSvc: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/WDI: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/wbem/MOF: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/Tasks: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/sru: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/spool/SERVERS: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/spool/PRINTERS: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/SleepStudy: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/networklist: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/MsDtc: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/LogFiles/WMI: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/LogFiles/Firewall: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/ias: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/DriverState: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/drivers/DriverData: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/Configuration: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/config: Permission denied (os error 13)
+rg: ./mnt/c/Windows/System32/Com/dmp: Permission denied (os error 13)
+rg: ./mnt/c/System Volume Information: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/cache/ldconfig: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/cache/private: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/cache/apt/archives/partial: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/lib/ubuntu-advantage/apt-esm/var/lib/apt/lists/partial: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/lib/snapd/cookie: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/lib/snapd/void: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/lib/polkit-1: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/lib/private: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/lib/apt/lists/partial: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-wsl-pro.service-s96hdS: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-timesyncd.service-BOLOy5: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-logind.service-CMyuuM: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-polkit.service-m4p2Er: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-resolved.service-S288qq: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/log/private: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/spool/rsyslog: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/var/spool/cron/crontabs: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/lost+found: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-logind.service-dWFFCQ: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-resolved.service-rGEXLH: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/tmp/snap-private-tmp: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/tmp/systemd-private-211babcb84e1404881f1496e8650d842-wsl-pro.service-O2JRd8: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/tmp/systemd-private-211babcb84e1404881f1496e8650d842-polkit.service-pWEpFv: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/tmp/systemd-private-211babcb84e1404881f1496e8650d842-systemd-timesyncd.service-DOkzGP: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/root: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/etc/credstore: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/etc/polkit-1/rules.d: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/etc/credstore.encrypted: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/etc/ssl/private: Permission denied (os error 13)
+rg: ./mnt/wslg/distro/run/sudo: Permission denied (os error 13)
+rg: ./mnt/wslg/run/user/1000/systemd/inaccessible/dir: Permission denied (os error 13)
+rg: ./mnt/c/Users/AnshumanChakraborty/AppData/Local/Temp/WinSAT: Permission denied (os error 13)
+[0m
+[0m$ [0mpython - <<'PY'
+import pdfplumber
+from pathlib import Path
+path = Path('temp/temp_1777378428934_brd-final.pdf')
+print('exists', path.exists(), 'size', path.stat().st_size)
+with pdfplumber.open(str(path)) as pdf:
+    print('pages', len(pdf.pages))
+    for i, page in enumerate(pdf.pages[:2]):
+        txt = page.extract_text() or ''
+        print('--- page', i+1, 'text_len', len(txt))
+        print(txt[:1200])
+PY
+zsh:1: command not found: python
+[0m
+[0m$ [0mpython3 - <<'PY'
+import pdfplumber
+from pathlib import Path
+path = Path('temp/temp_1777378428934_brd-final.pdf')
+print('exists', path.exists(), 'size', path.stat().st_size)
+with pdfplumber.open(str(path)) as pdf:
+    print('pages', len(pdf.pages))
+    for i, page in enumerate(pdf.pages[:2]):
+        txt = page.extract_text() or ''
+        print('--- page', i+1, 'text_len', len(txt))
+        print(txt[:1200])
+PY
+exists True size 724557
+pages 27
+--- page 1 text_len 240
+BUSINESS REQUIREMENT DOCUMENT
+(FUNCTIONAL REQUIREMENT SPECIFICATION)
+Client:
+Public Services Delivery Division,
+Office of the Prime Minister
+Prepared By: Digital Service Transformation Division,
+Department of Digital Transformation,
+GovTech
+--- page 2 text_len 4501
+BRD: 1199 Citizen Services, PSDD
+Table of Contents
+1. Introduction.........................................................................................................................................3
+1.1 Purpose........................................................................................................................................3
+1.2 Definitions...................................................................................................................................3
+1.3 Application Details.....................................................................................................................3
+2. Background.........................................................................................................................................4
+2.1 Background.................................................................................................................................4
+2.2 Scope of Assignment...................................................................................................................4
+2.3 Objectives of Assignment...........................................................................................
+[0m
+[0m$ [0mpython3 - <<'PY'
+import pdfplumber
+from pathlib import Path
+path = Path('temp/temp_1777378428934_brd-final.pdf')
+with pdfplumber.open(str(path)) as pdf:
+    total_tables = 0
+    for i,page in enumerate(pdf.pages):
+        tables = page.extract_tables()
+        if tables:
+            print('page', i+1, 'tables', len(tables))
+            for ti,t in enumerate(tables[:2]):
+                print(' table', ti+1, 'size', len(t), 'x', (len(t[0]) if t else 0))
+            total_tables += sum(1 for _ in tables)
+    print('total_tables', total_tables)
+PY
+page 4 tables 1
+ table 1 size 5 x 2
+page 7 tables 1
+ table 1 size 6 x 4
+page 8 tables 1
+ table 1 size 5 x 4
+page 9 tables 3
+ table 1 size 2 x 1
+ table 2 size 4 x 4
+page 11 tables 1
+ table 1 size 4 x 1
+page 12 tables 2
+ table 1 size 11 x 4
+ table 2 size 3 x 2
+page 13 tables 2
+ table 1 size 1 x 2
+ table 2 size 3 x 1
+page 14 tables 1
+ table 1 size 2 x 2
+page 15 tables 3
+ table 1 size 3 x 1
+ table 2 size 4 x 4
+page 16 tables 2
+ table 1 size 4 x 1
+ table 2 size 2 x 4
+page 17 tables 3
+ table 1 size 1 x 4
+ table 2 size 4 x 2
+page 18 tables 3
+ table 1 size 3 x 4
+ table 2 size 4 x 2
+page 19 tables 3
+ table 1 size 4 x 4
+ table 2 size 4 x 2
+page 20 tables 2
+ table 1 size 2 x 4
+ table 2 size 4 x 2
+page 24 tables 1
+ table 1 size 20 x 5
+total_tables 29
+[0m
+[0m→ [0mRead temp/temp_1777378428934_brd-final.pdf[90m [offset=1, limit=50][0m
+[0m
+[0m$ [0mpython3 - <<'PY'
+import pdfplumber
+from pathlib import Path
+pdf_path = Path('temp/temp_1777378428934_brd-final.pdf')
+
+texts=[]
+with pdfplumber.open(str(pdf_path)) as pdf:
+    for i, page in enumerate(pdf.pages, start=1):
+        txt = page.extract_text() or ''
+        texts.append((i, txt))
+
+print('pages', len(texts))
+for i, txt in texts:
+    # print page markers and first/last 200 chars for sanity
+    t = txt.replace('\n',' ')
+    print(f'PAGE {i} len={len(txt)} preview={t[:80]!r} tail={t[-80:]!r}')
+PY
+pages 27
+PAGE 1 len=240 preview='BUSINESS REQUIREMENT DOCUMENT (FUNCTIONAL REQUIREMENT SPECIFICATION) Client: Pub' tail='l Service Transformation Division, Department of Digital Transformation, GovTech'
+PAGE 2 len=4501 preview='BRD: 1199 Citizen Services, PSDD Table of Contents 1. Introduction..............' tail='............................................................................22 1'
+PAGE 3 len=156 preview='BRD: 1199 Citizen Services, PSDD 8. Business Requirements Document (BRD) Sign-Of' tail='n-Off.......................................................................23 2'
+PAGE 4 len=778 preview='BRD: 1199 Citizen Services, PSDD 1. Introduction 1.1 Purpose The purpose of this' tail='e Delivery Division Agency Name: Prime Minister’s Office System Name: 1199 CRM 3'
+PAGE 5 len=1467 preview='BRD: 1199 Citizen Services, PSDD 2. Background 2.1 Background The Public Service' tail='ent State The current state of recording data is depicted in the figure below. 4'
+PAGE 6 len=437 preview='BRD: 1199 Citizen Services, PSDD 2.5 Desired Future State A comprehensive web ap' tail='nd optimize citizen interactions for improved service delivery and efficiency. 5'
+PAGE 7 len=1665 preview='BRD: 1199 Citizen Services, PSDD 3. Functional Requirement Development To achiev' tail='s Edit calls attended by agent call details Can escalate calls to other agents 6'
+PAGE 8 len=1399 preview='BRD: 1199 Citizen Services, PSDD Can view emails assigned to agent Cannot view e' tail='es for invalid inputs and alert users of duplicate records. 3.2.2 Process Flow 7'
+PAGE 9 len=1155 preview='BRD: 1199 Citizen Services, PSDD Process Steps 1. The master data is created by ' tail='nfirmation Message: Display a confirmation message upon successful submission. 8'
+PAGE 10 len=1265 preview='BRD: 1199 Citizen Services, PSDD 3.3 Dashboard 3.3.1 General Description A dashb' tail='rent business phone system, Avaya, offering the following key functionalities: 9'
+PAGE 11 len=1311 preview='BRD: 1199 Citizen Services, PSDD 1. Customer Interaction Management: Able to sea' tail='sue type and call status (e.g. resolved, unresolved, pending, escalated etc.) 10'
+PAGE 12 len=1510 preview='BRD: 1199 Citizen Services, PSDD 3. If there are any unresolved calls, the CRM s' tail='hat all mandatory fields are Validation completed before allowing submission. 11'
+PAGE 13 len=1226 preview='BRD: 1199 Citizen Services, PSDD Error Handling 1. Missing Required Fields: If r' tail='ignment and Reply: 1. An agent replies an email that is assigned via the CRM. 12'
+PAGE 14 len=1615 preview='BRD: 1199 Citizen Services, PSDD Functionality and Features: 1. The CRM should a' tail='unctionality, enabling agents to quickly find information. 3.7.2 Process Flow 13'
+PAGE 15 len=728 preview='BRD: 1199 Citizen Services, PSDD Process Steps Adding an FAQ: 1. An authorised u' tail='illed, display an and Traceability error message and prevent form submission. 14'
+PAGE 16 len=1725 preview='BRD: 1199 Citizen Services, PSDD 3.8 Information 3.8.1 General Description To im' tail=' 3.8.3 Input Form Field Name Input Type Validation Remark Form 1: Information 15'
+PAGE 17 len=1161 preview='BRD: 1199 Citizen Services, PSDD Information Text area Required; 3.8.4 Business ' tail=': 1. An authorized user will add a task and assign it to an agent/supervisor. 16'
+PAGE 18 len=1462 preview='BRD: 1199 Citizen Services, PSDD Functionality and Features: 1. An assigned task' tail=' the agent on leave. This will ensure that there is no unanswered emails etc. 17'
+PAGE 19 len=1386 preview='BRD: 1199 Citizen Services, PSDD 3.10.3 Input Form Field Name Input Type Validat' tail='nt, via the CRM, to search various application (status etc.) of G2C services. 18'
+PAGE 20 len=1760 preview='BRD: 1199 Citizen Services, PSDD 3.11.3 Input Form Field Name Input Type Validat' tail='l evolve during the development phase. 1. Overview and Statistics Parameters: 19'
+PAGE 21 len=358 preview='BRD: 1199 Citizen Services, PSDD ● Dzongkhag ● From Date ● To Date ● Query Categ' tail='meters: ● Agent ● Response Time ● Resolution Rates ● Number of calls ● Status 20'
+PAGE 22 len=903 preview='BRD: 1199 Citizen Services, PSDD 4. Data Migration Scope 4.1 Objective To ensure' tail='tems to ensure consistency. 2. Verification and sign-off by key stakeholders. 21'
+PAGE 23 len=1002 preview='BRD: 1199 Citizen Services, PSDD 5. Proposed Solution Architecture The proposed ' tail='erves as an intermediary to route client requests to the appropriate service. 22'
+PAGE 24 len=579 preview='BRD: 1199 Citizen Services, PSDD 6. Time Schedule Phase Activity Duration Start ' tail='ing Documentation Project Closure 6. Post-Deploymen Post-Deployment t Support 23'
+PAGE 25 len=67 preview='BRD: 1199 Citizen Services, PSDD 7. Prototype Attached as email. 24' tail='BRD: 1199 Citizen Services, PSDD 7. Prototype Attached as email. 24'
+PAGE 26 len=1060 preview='BRD: 1199 Citizen Services, PSDD 8. Business Requirements Document (BRD) Sign-Of' tail=' issues or action items. Notes: [Additional notes or comments] Final Approval 25'
+PAGE 27 len=572 preview='BRD: 1199 Citizen Services, PSDD The undersigned hereby approve the Business Req' tail='st the template to fit the specific needs and processes of your organization. 26'
+[0m
+[0m$ [0mpython3 - <<'PY'
+import pdfplumber
+from pathlib import Path
+pdf_path = Path('temp/temp_1777378428934_brd-final.pdf')
+with pdfplumber.open(str(pdf_path)) as pdf:
+    for i,page in enumerate(pdf.pages, start=1):
+        tables = page.extract_tables() or []
+        if not tables:
+            continue
+        print('PAGE', i, 'tables', len(tables))
+        for ti,t in enumerate(tables, start=1):
+            # sanitize nulls
+            rows = t
+            # measure dimensions
+            nrows = len(rows)
+            ncols = max((len(r) for r in rows), default=0)
+            print('  table', ti, 'dim', nrows, 'x', ncols)
+            # print first 3 rows
+            for r in rows[:3]:
+                print('   ', r)
+            print('  ...')
+PY
+PAGE 4 tables 1
+  table 1 dim 5 x 2
+    ['Abbreviations and Acronyms', 'Meaning']
+    ['CRM', 'Customer Relationship Management']
+    ['PMO', 'Prime Minister’s Office']
+  ...
+PAGE 7 tables 1
+  table 1 dim 6 x 4
+    ['Role', 'System\n(Modules)', 'Permission', 'Restricted Actions']
+    ['Supervisor/\nChief', 'Tasks', 'Can enter and assign tasks to agents', 'Can view and access\nall data']
+    [None, 'Information', 'Can enter information', None]
+  ...
+PAGE 8 tables 1
+  table 1 dim 5 x 4
+    ['', 'Email', 'Can view emails assigned to agent\nReply email\nCan escalate / assign emails to other\nagents', 'Cannot view emails\nassigned to other\nagents']
+    ['', 'Tasks', 'Can view tasks assigned\nCan escalate /assign assigned tasks to\nother agents', 'Cannot view emails\nassigned to other\nagents']
+    ['', 'Information', 'Can view information', 'View only']
+  ...
+PAGE 9 tables 3
+  table 1 dim 2 x 1
+    ['Process Steps']
+    ['1. The master data is created by an authorized user.']
+  ...
+  table 2 dim 4 x 4
+    ['Field Name', 'Input Type', 'Validation', 'Remark']
+    ['Code', 'Text', 'Required; Unique to a given master\ndata', '']
+    ['Name', 'Text', 'Required; Unique to a given master\ndata', '']
+  ...
+  table 3 dim 4 x 2
+    ['B. Rule', 'Business Requirement']
+    ['Trigger', 'Form Entry: The master records form is initiated by an authorized user\nwith the assigned privileges only.']
+    ['Field Validation', '1. Mandatory Fields: The system ensures that all mandatory fields are\ncompleted before allowing submission.\n2. Unique Code: The system checks the uniqueness of the Code for a\ngiven master.\n3. Unique Name: The system checks the uniqueness of the Name for a\ngiven master.']
+  ...
+PAGE 11 tables 1
+  table 1 dim 4 x 1
+    ['Process Steps for Recording Call Activities']
+    ['Pre-condition:\n1. The Avaya telephony system should be integrated to the CRM.']
+    ['Call Activity:\n1. An agent answers a phone call.\n2. Record the call activity and the query of the citizen.']
+  ...
+PAGE 12 tables 2
+  table 1 dim 11 x 4
+    ['Field Name', 'Input Type', 'Validation', 'Remark']
+    ['Form 1: Caller Records', None, None, None]
+    ['Phone No:', 'Integer', 'Auto filled with caller number', 'From Avaya system']
+  ...
+  table 2 dim 3 x 2
+    ['Category', 'Description']
+    ['Trigger', 'Form Entry: The master records form is initiated by an authorized user\nwith the assigned privileges only.']
+    ['Validation', '1. Mandatory Fields: The system ensures that all mandatory fields are\ncompleted before allowing submission.']
+  ...
+PAGE 13 tables 2
+  table 1 dim 1 x 2
+    ['Error Handling\nand Traceability', '1. Missing Required Fields: If required fields are not filled, display an\nerror message and prevent form submission.\n2. Decimal and Integer Value: Should be positive values. If negative\nvalues are entered (even if it is optional), display error message and\nprevent form submission.']
+  ...
+  table 2 dim 3 x 1
+    ['Process Steps']
+    ['Pre-condition:\n1. The CRM should be integrated with Gmail.']
+    ['Email Assignment and Reply:\n1. An agent replies an email that is assigned via the CRM.']
+  ...
+PAGE 14 tables 1
+  table 1 dim 2 x 2
+    ['Category', 'Description']
+    ['Logic', 'Email Assignment: The email should be assigned to agents in a\nround-robin manner. If the agent cannot answer the email, the agent\nshould be able to re-assign the email to another agent/supervisor.']
+  ...
+PAGE 15 tables 3
+  table 1 dim 3 x 1
+    ['Process Steps']
+    ['Adding an FAQ:\n1. An authorised user can add the FAQ questions and answers.']
+    ['Functionality and Features:\n1. The FAQ should have a search feature.']
+  ...
+  table 2 dim 4 x 4
+    ['Field Name', 'Input Type', 'Validation', 'Remark']
+    ['Form 1: FAQ', None, None, None]
+    ['Question', 'Text area', 'Required;', '']
+  ...
+  table 3 dim 4 x 2
+    ['Category', 'Description']
+    ['Trigger', 'Form Entry: The form is initiated by an authorized user with the\nassigned privileges only.']
+    ['Validation', '1. Mandatory Fields: The system ensures that all mandatory fields are\ncompleted before allowing submission.']
+  ...
+PAGE 16 tables 2
+  table 1 dim 4 x 1
+    ['Process Steps']
+    ['Predefined process:\n1. All information will be communicated between the CRM and helpdesk via an API.']
+    ['Adding an Information:\n1. An authorised user can add the information.']
+  ...
+  table 2 dim 2 x 4
+    ['Field Name', 'Input Type', 'Validation', 'Remark']
+    ['Form 1: Information', None, None, None]
+  ...
+PAGE 17 tables 3
+  table 1 dim 1 x 4
+    ['Information', 'Text area', 'Required;', '']
+  ...
+  table 2 dim 4 x 2
+    ['Category', 'Description']
+    ['Trigger', 'Form Entry: The form is initiated by an authorized user with the\nassigned privileges only.']
+    ['Validation', '1. Mandatory Fields: The system ensures that all mandatory fields are\ncompleted before allowing submission.']
+  ...
+  table 3 dim 2 x 1
+    ['Process Steps']
+    ['Adding and Assigning a task:\n1. An authorized user will add a task and assign it to an agent/supervisor.']
+  ...
+PAGE 18 tables 3
+  table 1 dim 3 x 4
+    ['Field Name', 'Input Type', 'Validation', 'Remark']
+    ['Task', 'Text area', 'Required;', '']
+    ['Assign', 'Dropdown', 'Required; Pull from user list', '']
+  ...
+  table 2 dim 4 x 2
+    ['Category', 'Description']
+    ['Trigger', 'Form Entry: The form is initiated by an authorized user with the\nassigned privileges only.']
+    ['Validation', '1. Mandatory Fields: The system ensures that all mandatory fields are\ncompleted before allowing submission.']
+  ...
+  table 3 dim 3 x 1
+    ['Process Steps']
+    ['Adding leave information:\n1. An authorised user/supervisor can marks the dates for which the agent will be on leave.']
+    ['Functionality and Features:\n1. When an agent is on leave, the emails, tasks, calls etc. will not be assigned to the agent\non leave. This will ensure that there is no unanswered emails etc.']
+  ...
+PAGE 19 tables 3
+  table 1 dim 4 x 4
+    ['Field Name', 'Input Type', 'Validation', 'Remark']
+    ['From Date', 'Date', 'Required;', '']
+    ['To Date', 'Date', 'Required', '']
+  ...
+  table 2 dim 4 x 2
+    ['Category', 'Description']
+    ['Trigger', 'Form Entry: The form is initiated by an authorized user with the\nassigned privileges only.']
+    ['Validation', '1. Mandatory Fields: The system ensures that all mandatory fields are\ncompleted before allowing submission.']
+  ...
+  table 3 dim 3 x 1
+    ['Process Steps']
+    ['Pre-condition\n1. APIs from various agencies is integrated with CRM.']
+    ['Features and Functionality:\n1. The search functionality should allow agent, via the CRM, to search various application\n(status etc.) of G2C services.']
+  ...
+PAGE 20 tables 2
+  table 1 dim 2 x 4
+    ['Field Name', 'Input Type', 'Validation', 'Remark']
+    ['Application No', 'Text', 'Required', '']
+  ...
+  table 2 dim 4 x 2
+    ['Category', 'Description']
+    ['Trigger', 'Form Entry: The form is initiated by an authorized user with the\nassigned privileges only.']
+    ['Validation', '1. Mandatory Fields: The system ensures that all mandatory fields are\ncompleted before allowing submission.']
+  ...
+PAGE 24 tables 1
+  table 1 dim 20 x 5
+    ['Phase', 'Activity', 'Duration', 'Start Date', 'End Date']
+    ['1. Planning', 'Project Kickoff', '', '', '']
+    [None, 'Requirements\nFinalization', '', '', '']
+  ...
+[0m
